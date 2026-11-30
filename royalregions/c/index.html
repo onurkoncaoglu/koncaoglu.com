@@ -47,15 +47,15 @@
 (function () {
   // Texts in the game's five languages; the page follows the browser language.
   var T = {
-    en: { title: "Can you beat my time?", level: "Level", daily: "Daily puzzle #", open: "Open in the app", store: "Get it on Google Play",
+    en: { title: "Can you beat my time?", level: "Level", daily: "Daily puzzle #", open: "Open in the app", store: "Get it on Google Play", storeIos: "Download on the App Store",
           rules: "One crown in every row, column and color region. Crowns can't touch, not even diagonally.", bad: "This challenge link looks broken." },
-    tr: { title: "Süremi geçebilir misin?", level: "Bölüm", daily: "Günün bulmacası #", open: "Uygulamada aç", store: "Google Play'den indir",
+    tr: { title: "Süremi geçebilir misin?", level: "Bölüm", daily: "Günün bulmacası #", open: "Uygulamada aç", store: "Google Play'den indir", storeIos: "App Store'dan indir",
           rules: "Her satır, sütun ve renk bölgesinde bir taç olmalı. Taçlar birbirine değemez, çapraz bile.", bad: "Bu meydan okuma linki bozuk görünüyor." },
-    es: { title: "¿Puedes superar mi tiempo?", level: "Nivel", daily: "Puzle diario n.º ", open: "Abrir en la app", store: "Descárgalo en Google Play",
+    es: { title: "¿Puedes superar mi tiempo?", level: "Nivel", daily: "Puzle diario n.º ", open: "Abrir en la app", store: "Descárgalo en Google Play", storeIos: "Descárgalo en el App Store",
           rules: "Una corona en cada fila, columna y región de color. Las coronas no pueden tocarse, ni en diagonal.", bad: "Este enlace de reto parece roto." },
-    zh: { title: "你能超过我的时间吗？", level: "第 ", daily: "每日谜题 #", open: "在应用中打开", store: "在 Google Play 下载",
+    zh: { title: "你能超过我的时间吗？", level: "第 ", daily: "每日谜题 #", open: "在应用中打开", store: "在 Google Play 下载", storeIos: "在 App Store 下载",
           rules: "每一行、每一列和每个颜色区域都要放一顶王冠。王冠不能相邻，斜着也不行。", bad: "这个挑战链接似乎已损坏。" },
-    hi: { title: "क्या आप मेरा समय हरा सकते हैं?", level: "स्तर", daily: "दैनिक पहेली #", open: "ऐप में खोलें", store: "Google Play से पाएँ",
+    hi: { title: "क्या आप मेरा समय हरा सकते हैं?", level: "स्तर", daily: "दैनिक पहेली #", open: "ऐप में खोलें", store: "Google Play से पाएँ", storeIos: "App Store से पाएँ",
           rules: "हर पंक्ति, स्तंभ और रंग क्षेत्र में एक मुकुट। मुकुट एक-दूसरे को छू नहीं सकते, तिरछे भी नहीं।", bad: "यह चुनौती लिंक टूटा हुआ लगता है।" }
   };
   var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
@@ -71,9 +71,11 @@
   document.getElementById("rules").textContent = t.rules;
   document.getElementById("open").textContent = t.open;
   var store = document.getElementById("store");
-  store.textContent = t.store;
   var play = "https://play.google.com/store/apps/details?id=com.royalregions.game&utm_source=challenge&utm_campaign=" + kind;
-  store.href = play;
+  // iPhone / iPad (iPadOS reports itself as a Mac with touch): the App Store listing instead of Google Play
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  store.textContent = ios ? t.storeIos : t.store;
+  store.href = ios ? "https://apps.apple.com/app/id6841117067" : play;
 
   if (!sec || (!level && !daily)) {
     document.getElementById("what").textContent = t.bad;
