@@ -22,5 +22,17 @@
         "71:11:C7:C3:C6:99:9F:E3:9A:90:D9:32:F8:4D:1C:D6:91:8C:2F:15:F1:88:78:95:C5:42:0A:E7:44:17:E9:9C"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.embrost.game",
+      "sha256_cert_fingerprints": [
+        "EE:4B:2C:09:A9:86:2A:C2:34:55:2C:18:AB:C5:B8:EF:E3:F7:A9:95:E1:B0:B6:B3:66:F7:4D:EA:5D:11:44:5E"
+      ]
+    }
   }
 ]
