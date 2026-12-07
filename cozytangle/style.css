@@ -1,0 +1,27 @@
+:root { --text:#4A3426; --muted:#7A6152; --rasp:#C8506A; --rasp2:#9C3650; --mustard:#E0A43A; --sage:#5E8A5A; }
+* { box-sizing: border-box; }
+body { margin:0; color:var(--text);
+       background-color:#F5EDE0;
+       background-image:repeating-linear-gradient(45deg, rgba(74,52,38,.035) 0 2px, transparent 2px 9px),
+                        repeating-linear-gradient(-45deg, rgba(74,52,38,.035) 0 2px, transparent 2px 9px);
+       font:16px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main { max-width:960px; margin:0 auto; padding:48px 16px 40px; }
+.hero { text-align:center; }
+.hero img { width:132px; height:132px; border-radius:30px; box-shadow:0 16px 40px rgba(200,80,106,.28), 0 4px 14px rgba(74,52,38,.2); }
+h1 { margin:20px 0 6px; font-size:clamp(2.2rem, 6vw, 3.4rem); line-height:1.1;
+     background:linear-gradient(180deg,#E58A9C,var(--rasp) 50%,var(--rasp2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.tag { color:var(--muted); font-size:1.15rem; margin:0 0 26px; }
+.btn { display:inline-block; padding:14px 28px; border-radius:999px; font-weight:800; text-decoration:none; color:#fff;
+       background:linear-gradient(180deg,#E58A9C,var(--rasp) 55%,var(--rasp2)); box-shadow:0 10px 26px rgba(200,80,106,.3); }
+.shots { display:flex; gap:18px; justify-content:center; margin:40px 0 8px; overflow-x:auto; padding:6px 4px 14px; scroll-snap-type:x mandatory; }
+.shots img { width:240px; max-width:70vw; border-radius:22px; flex:none; scroll-snap-align:center; box-shadow:0 14px 34px rgba(74,52,38,.22); }
+.cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-top:16px; }
+.card { background:rgba(255,255,255,.7); border:2px dashed rgba(200,80,106,.35); border-radius:20px; padding:18px 20px; }
+.card h3 { margin:0 0 6px; color:var(--rasp); font-size:1.05rem; }
+.card p { margin:0; color:var(--muted); }
+.card b { color:var(--sage); }
+.rules { margin-top:28px; }
+footer { text-align:center; color:var(--muted); font-size:.9rem; padding:24px 16px 40px; }
+footer a { color:var(--rasp); }
+.links { margin-top:18px; color:var(--muted); }
+.links a { color:var(--rasp); text-decoration:none; }

@@ -34,5 +34,17 @@
         "EE:4B:2C:09:A9:86:2A:C2:34:55:2C:18:AB:C5:B8:EF:E3:F7:A9:95:E1:B0:B6:B3:66:F7:4D:EA:5D:11:44:5E"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cozytangle.game",
+      "sha256_cert_fingerprints": [
+        "EB:56:4E:EF:15:4B:72:27:17:C8:C3:F7:3B:FC:EE:6A:6A:FA:04:F5:9E:B6:97:20:4B:B6:C0:87:54:AE:5D:0C"
+      ]
+    }
   }
 ]
