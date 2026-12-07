@@ -75,10 +75,7 @@
   // iPhone / iPad (iPadOS reports itself as a Mac with touch): the App Store listing instead of Google Play
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   store.textContent = ios ? t.storeIos : t.store;
-  // App Store link: set APP_STORE once the App Store record exists; until then iPhone/iPad see no store button
-  var APP_STORE = "";
-  store.href = ios ? APP_STORE : play;
-  if (ios && !APP_STORE) store.style.display = "none";
+  store.href = ios ? "https://apps.apple.com/app/id6843922818" : play;
 
   if (!sec || (!level && !daily)) {
     document.getElementById("what").textContent = t.bad;
