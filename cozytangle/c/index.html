@@ -42,7 +42,7 @@
   </div>
   <a class="btn" id="open" href="#">Open in the app</a>
   <a class="btn glass" id="store" href="https://play.google.com/store/apps/details?id=com.cozytangle.game&amp;utm_source=challenge&amp;utm_campaign=level">Get it on Google Play</a>
-  <p class="rules" id="rules">Tap a yarn and it slides toward its needle. Find the order that clears the cloth without a bump.</p>
+  <p class="rules" id="rules">Tap a strand with nothing on top and it winds up into a ball. Find the order that clears the picture without a catch.</p>
   <footer><a href="../">Cozy Tangle</a> · <a href="../privacy-policy.html">Privacy</a></footer>
 </main>
 <script>
@@ -50,15 +50,15 @@
   // Texts in the game's five languages; the page follows the browser language.
   var T = {
     en: { title: "Can you beat my time?", level: "Level", daily: "Daily puzzle #", open: "Open in the app", store: "Get it on Google Play", storeIos: "Download on the App Store",
-          rules: "Tap a yarn and it slides toward its needle. Find the order that clears the cloth without a bump.", bad: "This challenge link looks broken." },
+          rules: "Tap a strand with nothing on top and it winds up into a ball. Find the order that clears the picture without a catch.", bad: "This challenge link looks broken." },
     tr: { title: "Süremi geçebilir misin?", level: "Bölüm", daily: "Günün bulmacası #", open: "Uygulamada aç", store: "Google Play'den indir", storeIos: "App Store'dan indir",
-          rules: "Bir ipliğe dokun, şişinin yönüne kaysın. Hiç çarpmadan kumaşı temizleyen sırayı bul.", bad: "Bu meydan okuma linki bozuk görünüyor." },
+          rules: "Üstünde ip olmayan ipe dokun, yumak olsun. Hiç takılmadan resmi bitiren sırayı bul.", bad: "Bu meydan okuma linki bozuk görünüyor." },
     es: { title: "¿Puedes superar mi tiempo?", level: "Nivel", daily: "Puzle diario n.º ", open: "Abrir en la app", store: "Descárgalo en Google Play", storeIos: "Descárgalo en el App Store",
-          rules: "Toca un hilo y se desliza hacia su aguja. Encuentra el orden que despeja la tela sin chocar.", bad: "Este enlace de reto parece roto." },
+          rules: "Toca una hebra sin nada encima y se enrolla en un ovillo. Encuentra el orden que termina el dibujo sin engancharte.", bad: "Este enlace de reto parece roto." },
     zh: { title: "你能超过我的时间吗？", level: "第 ", daily: "每日谜题 #", open: "在应用中打开", store: "在 Google Play 下载", storeIos: "在 App Store 下载",
-          rules: "点一根毛线，它会朝针头的方向滑动。找出不碰撞就能清空布面的顺序。", bad: "这个挑战链接似乎已损坏。" },
+          rules: "点按上面没有压线的毛线，它会绕成线团。找出一次都不卡住就能完成图画的顺序。", bad: "这个挑战链接似乎已损坏。" },
     hi: { title: "क्या आप मेरा समय हरा सकते हैं?", level: "स्तर", daily: "दैनिक पहेली #", open: "ऐप में खोलें", store: "Google Play से पाएँ", storeIos: "App Store से पाएँ",
-          rules: "किसी धागे पर टैप करें, वह अपनी सुई की ओर सरकता है। बिना टकराए कपड़ा खाली करने का क्रम खोजें।", bad: "यह चुनौती लिंक टूटा हुआ लगता है।" }
+          rules: "जिस धागे पर कुछ न हो, उस पर टैप करें, वह गोला बन जाता है। बिना अटके तस्वीर पूरी करने का क्रम खोजें।", bad: "यह चुनौती लिंक टूटा हुआ लगता है।" }
   };
   var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
   var t = T[lang] || T.en;
