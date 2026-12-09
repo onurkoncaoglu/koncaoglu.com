@@ -11,7 +11,7 @@ main { max-width:960px; margin:0 auto; padding:48px 16px 40px; }
 h1 { margin:20px 0 6px; font-size:clamp(2.2rem, 6vw, 3.4rem); line-height:1.1;
      background:linear-gradient(180deg,#E58A9C,var(--rasp) 50%,var(--rasp2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .tag { color:var(--muted); font-size:1.15rem; margin:0 0 26px; }
-.btn { display:inline-block; padding:14px 28px; border-radius:999px; font-weight:800; text-decoration:none; color:#fff;
+.btn { display:inline-block; margin:6px 4px; padding:14px 28px; border-radius:999px; font-weight:800; text-decoration:none; color:#fff;
        background:linear-gradient(180deg,#E58A9C,var(--rasp) 55%,var(--rasp2)); box-shadow:0 10px 26px rgba(200,80,106,.3); }
 .shots { display:flex; gap:18px; justify-content:center; margin:40px 0 8px; overflow-x:auto; padding:6px 4px 14px; scroll-snap-type:x mandatory; }
 .shots img { width:240px; max-width:70vw; border-radius:22px; flex:none; scroll-snap-align:center; box-shadow:0 14px 34px rgba(74,52,38,.22); }
