@@ -29,11 +29,13 @@
   <a class="more" href="../">More about Nonoglobe</a>
 </main>
 <script>
-// koncaoglu.com/nonoglobe/get/?s=<source> : one link for places that take a single link (bios, video descriptions,
-// posts). Android goes to Google Play (utm_source = s), iPhone/iPad to the App Store, anything else sees both buttons.
+// koncaoglu.com/nonoglobe/get/?s=<source>&c=<campaign> : one link for places that take a single link (bios, video descriptions,
+// posts). Android goes to Google Play (utm_source = s, utm_campaign = c, default get), iPhone/iPad to the App Store, anything else sees both buttons.
 (function () {
-  var s = (new URLSearchParams(location.search).get("s") || "link").replace(/[^a-z0-9_-]/gi, "").slice(0, 30) || "link";
-  var play = "https://play.google.com/store/apps/details?id=com.nonoglobe&utm_source=" + s + "&utm_campaign=get";
+  var q = new URLSearchParams(location.search);
+  function clean(v, d) { return (v || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40) || d; }
+  var s = clean(q.get("s"), "link"), c = clean(q.get("c"), "get");
+  var play = "https://play.google.com/store/apps/details?id=com.nonoglobe&utm_source=" + s + "&utm_campaign=" + c;
   var ios = "https://apps.apple.com/app/id6843751534";
   document.getElementById("play").href = play;
   var ua = navigator.userAgent;
