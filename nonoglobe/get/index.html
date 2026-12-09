@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Get Nonoglobe</title>
+<meta property="og:title" content="Nonoglobe">
+<meta property="og:description" content="Free on Google Play and the App Store.">
+<meta property="og:image" content="https://koncaoglu.com/nonoglobe/icon.png">
+<link rel="icon" href="../icon.png">
+<link rel="canonical" href="https://koncaoglu.com/nonoglobe/">
+<style>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#f4f4f6; color:#222;
+         font:16px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; text-align:center; }
+  main { padding:32px 20px; max-width:420px; }
+  img { width:96px; height:96px; border-radius:22px; box-shadow:0 8px 24px rgba(0,0,0,.18); }
+  h1 { font-size:1.6rem; margin:16px 0 20px; }
+  a.btn { display:block; margin:10px 0; padding:14px 20px; border-radius:999px; background:#222; color:#fff; font-weight:700; text-decoration:none; }
+  a.more { color:#666; font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../icon.png" alt="Nonoglobe">
+  <h1>Nonoglobe</h1>
+  <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.nonoglobe&amp;utm_source=link&amp;utm_campaign=get">Get it on Google Play</a>
+  <a class="btn" id="ios" href="https://apps.apple.com/app/id6843751534">Download on the App Store</a>
+  <a class="more" href="../">More about Nonoglobe</a>
+</main>
+<script>
+// koncaoglu.com/nonoglobe/get/?s=<source> : one link for places that take a single link (bios, video descriptions,
+// posts). Android goes to Google Play (utm_source = s), iPhone/iPad to the App Store, anything else sees both buttons.
+(function () {
+  var s = (new URLSearchParams(location.search).get("s") || "link").replace(/[^a-z0-9_-]/gi, "").slice(0, 30) || "link";
+  var play = "https://play.google.com/store/apps/details?id=com.nonoglobe&utm_source=" + s + "&utm_campaign=get";
+  var ios = "https://apps.apple.com/app/id6843751534";
+  document.getElementById("play").href = play;
+  var ua = navigator.userAgent;
+  // iPadOS reports itself as a Mac with touch
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) location.replace(ios);
+  else if (/Android/.test(ua)) location.replace(play);
+})();
+</script>
+</body>
+</html>
