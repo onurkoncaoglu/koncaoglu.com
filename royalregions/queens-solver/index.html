@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queens Solver: Step-by-Step Hints for Today's LinkedIn Queens Puzzle</title>
+<meta name="description" content="Stuck on today's Queens puzzle? Upload a screenshot or paint the board, then get one logical hint at a time or the full answer. Free, unofficial, runs in your browser.">
+<meta property="og:title" content="Queens Solver: one hint at a time">
+<meta property="og:description" content="Upload a screenshot of today's Queens puzzle and get the next logical step, not just the answer.">
+<meta property="og:image" content="https://koncaoglu.com/royalregions/1_game.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6841117067">
+<link rel="icon" href="../icon.png">
+<link rel="canonical" href="https://koncaoglu.com/royalregions/queens-solver/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Queens Solver","url":"https://koncaoglu.com/royalregions/queens-solver/","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","description":"Reads a Queens puzzle from a screenshot and explains the next logical step, or shows the full answer.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is this the official LinkedIn Queens game?","acceptedAnswer":{"@type":"Answer","text":"No. This is an unofficial helper that is not affiliated with LinkedIn. It solves any board you give it: a screenshot or a board you paint by hand."}},
+{"@type":"Question","name":"Is my screenshot uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The screenshot is read by your own browser and never leaves your device."}},
+{"@type":"Question","name":"What are the rules of Queens?","acceptedAnswer":{"@type":"Answer","text":"Place one crown in every row, every column and every color region. Two crowns may never touch, not even at a corner."}},
+{"@type":"Question","name":"Where can I play more puzzles like Queens?","acceptedAnswer":{"@type":"Answer","text":"Royal Regions is a free crown puzzle game for Android and iPhone with 2,000 levels and a new daily puzzle, built on the same rules."}}
+]}]}</script>
+<style>
+  :root { --text:#ECE8F7; --muted:#B9B2D3; --gold:#FFC93C; --gold2:#F29F05; --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.14); }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--text); background:linear-gradient(180deg,#3A1A8A,#2B1677 35%,#120A38 85%); background-attachment:fixed;
+         font:16px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:36px 16px 24px; }
+  h1 { margin:0 0 6px; font-size:clamp(2rem, 6vw, 3rem); line-height:1.1; text-align:center;
+       background:linear-gradient(180deg,#FFE08A,var(--gold) 45%,var(--gold2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h2 { color:var(--gold); font-size:1.3rem; margin:36px 0 10px; }
+  .lead { text-align:center; color:var(--muted); font-size:1.1rem; margin:0 0 22px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px; }
+  #drop { text-align:center; border:2px dashed rgba(255,255,255,.25); }
+  #drop.over { border-color:var(--gold); background:rgba(255,201,60,.08); }
+  #drop p { margin:6px 0; color:var(--muted); }
+  button, .btn { font:inherit; cursor:pointer; border:0; border-radius:999px; padding:12px 22px; font-weight:800; color:#1A0E4D; text-decoration:none; display:inline-block;
+       background:linear-gradient(180deg,#FFE08A,var(--gold) 50%,var(--gold2)); box-shadow:0 8px 24px rgba(255,201,60,.25); margin:4px; }
+  button.ghost { background:rgba(255,255,255,.1); color:var(--text); box-shadow:none; border:1px solid var(--line); font-weight:700; }
+  select { font:inherit; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:#24145F; color:var(--text); }
+  .manual { margin-top:10px; color:var(--muted); font-size:.95rem; }
+  #work { margin-top:18px; text-align:center; }
+  .status { margin:0 0 12px; padding:10px 14px; border-radius:12px; background:rgba(255,255,255,.08); }
+  .status.ok { background:rgba(80,200,120,.18); }
+  .status.bad { background:rgba(255,120,90,.2); }
+  #board { --n:8; display:grid; grid-template-columns:repeat(var(--n), 1fr); width:min(100%, 460px); aspect-ratio:1; margin:0 auto;
+           border:3px solid #120A38; border-radius:6px; overflow:hidden; touch-action:none; user-select:none; background:#120A38; }
+  .cell { position:relative; border:1px solid rgba(18,10,56,.25); }
+  .cell.bt { border-top:2px solid #120A38; } .cell.bb { border-bottom:2px solid #120A38; }
+  .cell.bl { border-left:2px solid #120A38; } .cell.br { border-right:2px solid #120A38; }
+  .cell.focus { box-shadow:inset 0 0 0 3px #fff; }
+  .cell.x::after { content:"×"; position:absolute; inset:0; display:grid; place-items:center; color:rgba(18,10,56,.55); font-size:calc(min(100vw, 460px) / var(--n) * .45); line-height:1; }
+  .cell.q::after { content:"♛"; position:absolute; inset:0; display:grid; place-items:center; color:#1A0E4D; font-size:calc(min(100vw, 460px) / var(--n) * .6); line-height:1; }
+  #swatches { margin:12px auto 4px; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+  .sw { width:34px; height:34px; padding:0; margin:0; border-radius:50%; border:2px solid rgba(0,0,0,.3); box-shadow:none; }
+  .sw.on { border:3px solid #fff; transform:scale(1.1); }
+  .small { color:var(--muted); font-size:.88rem; margin:4px 0 12px; }
+  #hint { text-align:left; margin:14px auto 0; max-width:460px; padding:12px 16px; border-radius:14px; background:rgba(255,201,60,.12); border:1px solid rgba(255,201,60,.4); }
+  .more { display:flex; gap:18px; align-items:center; margin-top:22px; text-align:left; }
+  .more img { width:88px; height:88px; border-radius:20px; flex:none; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+  .more h3 { margin:0 0 4px; color:var(--gold); }
+  .more p { margin:0 0 6px; color:var(--muted); }
+  .tips li { margin:0 0 10px; color:var(--muted); } .tips b { color:var(--text); }
+  details { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 16px; margin:8px 0; }
+  summary { cursor:pointer; font-weight:700; }
+  details p { color:var(--muted); margin:8px 0 0; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:20px 16px 40px; }
+  footer a { color:var(--gold); }
+  @media (max-width:520px) { .more { flex-direction:column; text-align:center; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Queens Solver</h1>
+  <p class="lead">Stuck on today's Queens? Get the next logical step, not just the answer.</p>
+
+  <section id="drop" class="panel">
+    <button type="button" id="pick">Upload a screenshot</button>
+    <input type="file" id="file" accept="image/*" hidden>
+    <p>…or paste it here (Ctrl/⌘+V), or drop the image on this box.</p>
+    <p class="manual">No screenshot? Board size
+      <select id="size" aria-label="Board size"><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
+      <button type="button" class="ghost" id="manual">Paint it by hand</button></p>
+  </section>
+
+  <section id="work" hidden>
+    <p id="status" class="status"></p>
+    <div id="board" aria-label="Puzzle board"></div>
+    <div id="swatches"></div>
+    <p class="small">Wrong color somewhere? Pick a color, then tap or drag over the cells.</p>
+    <button type="button" id="hintBtn">Next hint</button>
+    <button type="button" class="ghost" id="revealBtn">Reveal one crown</button>
+    <button type="button" class="ghost" id="answerBtn">Full answer</button>
+    <button type="button" class="ghost" id="resetBtn">Clear</button>
+    <p id="hint" hidden></p>
+
+    <div id="more" class="panel more" hidden>
+      <img src="../icon.png" alt="Royal Regions">
+      <div>
+        <h3>One Queens a day not enough?</h3>
+        <p><b>Royal Regions</b> has 2,000 crown puzzles on the same rules, plus a new daily one. Free, plays offline.</p>
+        <a class="btn" href="../get/?s=queens_solver&amp;c=solved">Play free on Android &amp; iPhone</a>
+      </div>
+    </div>
+  </section>
+
+  <h2>How to solve Queens</h2>
+  <p>The rules: one crown in every row, every column and every color region, and no two crowns may touch, not even at a corner.
+     These are the steps the hint button uses, in the order it tries them.</p>
+  <ol class="tips">
+    <li><b>Last free cell.</b> When a row, column or region has only one cell left, the crown goes there. Then cross out its row, column, region and the eight cells around it.</li>
+    <li><b>A region stuck in one line.</b> If every free cell of a region is in the same row, that row's crown belongs to the region, so the rest of the row is crossed out. The same works for columns.</li>
+    <li><b>A line stuck in one region.</b> If every free cell of a row lies inside one region, that region's crown is in this row: cross out the rest of the region.</li>
+    <li><b>Groups.</b> Two regions that fit only in the same two rows use up both crowns of those rows. Three regions in three rows work the same way.</li>
+    <li><b>Look one step ahead.</b> If a crown in a cell would cross out every free cell of another region, row or column, that cell is out.</li>
+  </ol>
+
+  <div class="panel more">
+    <img src="../1_game.jpg" alt="A Royal Regions board" style="width:120px;height:auto;border-radius:14px">
+    <div>
+      <h3>Practice with Royal Regions</h3>
+      <p>The same crown logic as Queens, from 5×5 warm-ups to 10×10 boards, every one solvable without guessing. A new daily puzzle, three stars per level, no account.</p>
+      <a class="btn" href="../get/?s=queens_solver&amp;c=guide">Get it free</a>
+    </div>
+  </div>
+
+  <h2>Questions</h2>
+  <details><summary>Is this the official LinkedIn Queens game?</summary><p>No. This is an unofficial helper, not affiliated with LinkedIn. It solves any board you give it.</p></details>
+  <details><summary>Is my screenshot uploaded anywhere?</summary><p>No. Your browser reads the image itself; it never leaves your device.</p></details>
+  <details><summary>The screenshot was read wrong. What now?</summary><p>Pick the right color under the board and tap the wrong cells. Cropping the screenshot close to the board also helps. The solver tells you when the board has exactly one solution, which means it was read right.</p></details>
+  <details><summary>Does it work for other crown or star puzzles?</summary><p>Yes, for any square board with one crown per row, column and region, from 5×5 to 12×12.</p></details>
+</main>
+<footer>
+  Unofficial fan tool. Not affiliated with or endorsed by LinkedIn. LinkedIn is a trademark of LinkedIn Corporation.<br>
+  Made by the maker of <a href="../">Royal Regions</a> · <a href="../how-to-solve.html">Crown puzzle guide</a>
+</footer>
+<script src="grid.js"></script>
+<script src="queens.js"></script>
+</body>
+</html>
