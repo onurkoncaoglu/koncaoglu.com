@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tango Solver: Step-by-Step Hints for Today's LinkedIn Tango Puzzle</title>
+<meta name="description" content="Stuck on today's Tango? Upload a screenshot or tap in the suns, moons, = and × signs, then get one logical hint at a time or the full answer. Free, unofficial, runs in your browser.">
+<meta property="og:title" content="Tango Solver: one hint at a time">
+<meta property="og:description" content="Upload a screenshot of today's Tango puzzle and get the next logical step, not just the answer.">
+<meta property="og:image" content="https://koncaoglu.com/embrost/1_game.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6843922818">
+<link rel="icon" href="../icon.png">
+<link rel="canonical" href="https://koncaoglu.com/embrost/tango-solver/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Tango Solver","url":"https://koncaoglu.com/embrost/tango-solver/","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","description":"Reads a Tango sun and moon puzzle from a screenshot and explains the next logical step, or shows the full answer.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is this the official LinkedIn Tango game?","acceptedAnswer":{"@type":"Answer","text":"No. This is an unofficial helper that is not affiliated with LinkedIn. It solves any 6×6 sun and moon board you give it."}},
+{"@type":"Question","name":"Is my screenshot uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The screenshot is read by your own browser and never leaves your device."}},
+{"@type":"Question","name":"What are the rules of Tango?","acceptedAnswer":{"@type":"Answer","text":"Fill the grid with suns and moons: every row and column has three of each, no more than two of the same symbol may sit next to each other, cells joined by = are the same and cells joined by × are opposite."}},
+{"@type":"Question","name":"Where can I play more puzzles like Tango?","acceptedAnswer":{"@type":"Answer","text":"Embrost is a free binary logic puzzle for Android and iPhone with the same rules, played with embers and frost, with 500 levels and a daily puzzle."}}
+]}]}</script>
+<style>
+  :root { --text:#EEF3FF; --muted:#B5C3E6; --gold:#FFB547; --gold2:#E4641E; --frost:#7CD4FF; --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.14); }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--text); background:linear-gradient(180deg,#243E7A,#1B3366 35%,#0C1530 85%); background-attachment:fixed;
+         font:16px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:36px 16px 24px; }
+  h1 { margin:0 0 6px; font-size:clamp(2rem, 6vw, 3rem); line-height:1.1; text-align:center;
+       background:linear-gradient(180deg,#FFE4B5,var(--gold) 45%,var(--gold2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h2 { color:var(--gold); font-size:1.3rem; margin:36px 0 10px; }
+  .lead { text-align:center; color:var(--muted); font-size:1.1rem; margin:0 0 22px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px; }
+  #drop { text-align:center; border:2px dashed rgba(255,255,255,.25); }
+  #drop.over { border-color:var(--gold); background:rgba(255,181,71,.08); }
+  #drop p { margin:6px 0; color:var(--muted); }
+  button, .btn { font:inherit; cursor:pointer; border:0; border-radius:999px; padding:12px 22px; font-weight:800; color:#0F1A33; text-decoration:none; display:inline-block;
+       background:linear-gradient(180deg,#FFE4B5,var(--gold) 50%,var(--gold2)); box-shadow:0 8px 24px rgba(255,181,71,.25); margin:4px; }
+  button.ghost { background:rgba(255,255,255,.1); color:var(--text); box-shadow:none; border:1px solid var(--line); font-weight:700; }
+  .manual { margin-top:10px; color:var(--muted); font-size:.95rem; }
+  #work { margin-top:18px; text-align:center; }
+  .status { margin:0 0 12px; padding:10px 14px; border-radius:12px; background:rgba(255,255,255,.08); }
+  .status.ok { background:rgba(80,200,120,.18); }
+  .status.bad { background:rgba(255,120,90,.2); }
+  #board { position:relative; width:min(100%, 420px); aspect-ratio:1; margin:0 auto; background:#F4F7FD; border-radius:12px; overflow:hidden;
+           box-shadow:0 12px 34px rgba(0,0,0,.35); user-select:none; }
+  .cell { position:absolute; border:1px solid #D5DEEF; display:grid; place-items:center; cursor:pointer; }
+  .cell.given { background:#E3E9F5; }
+  .cell.focus { box-shadow:inset 0 0 0 3px #E4641E; }
+  .sun { width:56%; height:56%; border-radius:50%; background:radial-gradient(circle at 35% 35%, #FFD36B, #F39A1E); box-shadow:0 0 0 3px rgba(243,154,30,.25); }
+  .moon { width:56%; height:56%; border-radius:50%; box-shadow:inset -10px -4px 0 0 #3B7BE0; transform:rotate(-20deg); }
+  .cell:not(.given) .sun, .cell:not(.given) .moon { opacity:.85; }
+  .edge { position:absolute; width:22px; height:22px; margin:0; padding:0; transform:translate(-50%,-50%); border-radius:50%; z-index:2;
+          background:transparent; box-shadow:none; color:#4A5876; font-weight:900; font-size:15px; line-height:22px; border:1px dashed rgba(74,88,118,.18); }
+  .edge.on { background:#F4F7FD; border:1px solid #9AA8C4; }
+  .small { color:var(--muted); font-size:.88rem; margin:10px 0 12px; }
+  #hint { text-align:left; margin:14px auto 0; max-width:420px; padding:12px 16px; border-radius:14px; background:rgba(255,181,71,.12); border:1px solid rgba(255,181,71,.4); }
+  .more { display:flex; gap:18px; align-items:center; margin-top:22px; text-align:left; }
+  .more img { width:88px; height:88px; border-radius:20px; flex:none; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+  .more h3 { margin:0 0 4px; color:var(--gold); }
+  .more p { margin:0 0 6px; color:var(--muted); }
+  .tips li { margin:0 0 10px; color:var(--muted); } .tips b { color:var(--text); }
+  details { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 16px; margin:8px 0; }
+  summary { cursor:pointer; font-weight:700; }
+  details p { color:var(--muted); margin:8px 0 0; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:20px 16px 40px; }
+  footer a { color:var(--gold); }
+  @media (max-width:520px) { .more { flex-direction:column; text-align:center; } .edge { width:18px; height:18px; line-height:18px; font-size:13px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tango Solver</h1>
+  <p class="lead">Stuck on today's Tango? Get the next logical step, not just the answer.</p>
+
+  <section id="drop" class="panel">
+    <button type="button" id="pick">Upload a screenshot</button>
+    <input type="file" id="file" accept="image/*" hidden>
+    <p>…or paste it here (Ctrl/⌘+V), or drop the image on this box. Take it before you play, so only the starting symbols are on the board.</p>
+    <p class="manual">No screenshot? <button type="button" class="ghost" id="manual">Tap it in by hand</button></p>
+  </section>
+
+  <section id="work" hidden>
+    <p id="status" class="status"></p>
+    <div id="board" aria-label="Puzzle board"></div>
+    <p class="small">Something read wrong? Tap a cell to switch sun / moon / empty, and the dots between cells for = and ×.</p>
+    <button type="button" id="hintBtn">Next hint</button>
+    <button type="button" class="ghost" id="revealBtn">Reveal one cell</button>
+    <button type="button" class="ghost" id="answerBtn">Full answer</button>
+    <button type="button" class="ghost" id="resetBtn">Clear</button>
+    <p id="hint" hidden></p>
+
+    <div id="more" class="panel more" hidden>
+      <img src="../icon.png" alt="Embrost">
+      <div>
+        <h3>One Tango a day not enough?</h3>
+        <p><b>Embrost</b> plays by the same rules with embers and frost: 500 levels, = and × clues, and a new daily puzzle. Free, plays offline.</p>
+        <a class="btn" href="../get/?s=tango_solver&amp;c=solved">Play free on Android &amp; iPhone</a>
+      </div>
+    </div>
+  </section>
+
+  <h2>How to solve Tango</h2>
+  <p>The rules: every row and column holds three suns and three moons, never three of the same in a row, cells joined by
+     <b>=</b> are the same and cells joined by <b>×</b> are opposite. These are the steps the hint button uses, in order.</p>
+  <ol class="tips">
+    <li><b>Follow the signs.</b> When one side of an = or × is filled, the other side follows at once.</li>
+    <li><b>Block the third.</b> Two equal symbols side by side get the opposite symbol on both ends. A gap between two equal symbols gets the opposite symbol too.</li>
+    <li><b>Count to three.</b> A row or column that already has three suns is finished with suns: the rest are moons.</li>
+    <li><b>Count the × pairs.</b> Two free cells joined by × always hold one sun and one moon. A row with two suns and a free × pair is full of suns already.</li>
+    <li><b>Try and see.</b> Put a sun in a cell in your head and follow the steps above. If a rule breaks, the cell is a moon.</li>
+  </ol>
+
+  <div class="panel more">
+    <img src="../1_game.jpg" alt="An Embrost board" style="width:120px;height:auto;border-radius:14px">
+    <div>
+      <h3>Practice with Embrost</h3>
+      <p>The same balance logic as Tango, with embers and frost instead of suns and moons. Solve boards to thaw a frozen valley and rebuild its village. 500 levels, a daily puzzle, no account.</p>
+      <a class="btn" href="../get/?s=tango_solver&amp;c=guide">Get it free</a>
+    </div>
+  </div>
+
+  <h2>Questions</h2>
+  <details><summary>Is this the official LinkedIn Tango game?</summary><p>No. This is an unofficial helper, not affiliated with LinkedIn. It solves any 6×6 sun and moon board you give it.</p></details>
+  <details><summary>Is my screenshot uploaded anywhere?</summary><p>No. Your browser reads the image itself; it never leaves your device.</p></details>
+  <details><summary>The screenshot was read wrong. What now?</summary><p>Tap the wrong cells or signs to fix them. Cropping the screenshot close to the board also helps. The solver tells you when the board has exactly one solution, which means it was read right.</p></details>
+  <details><summary>Does it work for Takuzu or Binairo?</summary><p>Those are close relatives on bigger boards. This page reads 6×6 boards; Embrost has binary puzzles from 6×6 up.</p></details>
+</main>
+<footer>
+  Unofficial fan tool. Not affiliated with or endorsed by LinkedIn. LinkedIn is a trademark of LinkedIn Corporation.<br>
+  Made by the maker of <a href="../">Embrost</a> · <a href="../how-to-solve.html">Binary puzzle guide</a>
+</footer>
+<script src="grid.js"></script>
+<script src="tango.js"></script>
+</body>
+</html>
