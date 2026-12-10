@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koncaoglu.com/royalregions/sitemap.xml
+Sitemap: https://koncaoglu.com/nonoglobe/sitemap.xml
+Sitemap: https://koncaoglu.com/embrost/sitemap.xml
+Sitemap: https://koncaoglu.com/cozytangle/sitemap.xml
+Sitemap: https://koncaoglu.com/oddity/sitemap.xml
