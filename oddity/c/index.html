@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Oddity challenge: can you fly higher?</title>
+<meta property="og:title" content="Oddity challenge: can you fly higher?">
+<meta property="og:description" content="Same 7 questions. Name the answers nobody else thinks of to beat your friend's score.">
+<meta property="og:image" content="https://koncaoglu.com/oddity/icon.png">
+<link rel="icon" href="../icon.png">
+<link rel="canonical" href="https://koncaoglu.com/oddity/">
+<style>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; color:#f5f7ff;
+         background:radial-gradient(circle at 15% 10%, rgba(139,92,246,.45), transparent 55%),
+                    radial-gradient(circle at 95% 60%, rgba(255,122,26,.22), transparent 50%),
+                    linear-gradient(#17195a, #0d1138 55%, #05060f);
+         font:16px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; text-align:center; }
+  main { padding:32px 20px; max-width:420px; }
+  img { width:96px; height:96px; border-radius:22px; box-shadow:0 8px 24px rgba(0,0,0,.4); }
+  h1 { font-size:1.5rem; margin:16px 0 4px; }
+  .pts { font-size:2.6rem; font-weight:900; color:#ffc94a; margin:4px 0; }
+  p { color:#9aa3c7; margin:6px 0 18px; }
+  a.btn { display:block; margin:10px 0; padding:14px 20px; border-radius:999px; background:#ff7a1a; color:#0b1026; font-weight:800; text-decoration:none; }
+  a.btn.alt { background:rgba(255,255,255,.12); color:#f5f7ff; }
+  small { color:#9aa3c7; display:block; margin-top:14px; }
+  a.more { color:#9aa3c7; font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../icon.png" alt="Oddity">
+  <h1 id="title">You've been challenged!</h1>
+  <div class="pts" id="pts" hidden></div>
+  <p id="desc">Name the rarest valid answer. Same 7 questions as your friend: can you fly higher?</p>
+  <a class="btn" id="open" href="../get/?s=challenge">Open in Oddity</a>
+  <a class="btn alt" id="play" href="https://play.google.com/store/apps/details?id=com.oddity.trivia&amp;utm_source=challenge&amp;utm_campaign=challenge">Get it on Google Play</a>
+  <a class="btn alt" id="ios" href="https://apps.apple.com/app/id6844888826">Download on the App Store</a>
+  <small id="hint">New to Oddity? Install it free, then come back and tap "Open in Oddity".</small>
+  <p><a class="more" href="../">More about Oddity</a></p>
+</main>
+<script>
+// koncaoglu.com/oddity/c/?d=<flight number>&p=<points> : a friend's challenge, shared from the app's results screen.
+// "Open in Oddity" hands it to the app (oddity://challenge?d=&p=). On Android the intent: link falls back to Google Play
+// when the app is missing. Android shows the Play button, iPhone/iPad the App Store button, anything else both.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var d = parseInt(q.get("d"), 10), p = parseInt(q.get("p"), 10);
+  var ok = d > 0 && d < 100000 && p >= 0 && p < 100000;
+  var ua = navigator.userAgent;
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var play = "https://play.google.com/store/apps/details?id=com.oddity.trivia&utm_source=challenge&utm_campaign=challenge";
+  if (isIOS) document.getElementById("play").hidden = true;
+  if (isAndroid) document.getElementById("ios").hidden = true;
+  if (!ok) { document.getElementById("open").hidden = true; document.getElementById("hint").hidden = true; return; }
+  document.getElementById("title").textContent = "A friend flew Oddity #" + d;
+  var pts = document.getElementById("pts");
+  pts.textContent = p.toLocaleString("en-US") + " pts";
+  pts.hidden = false;
+  document.title = "Oddity #" + d + ": beat " + p.toLocaleString("en-US") + " pts";
+  var query = "d=" + d + "&p=" + p;
+  document.getElementById("open").href = isAndroid
+    ? "intent://challenge?" + query + "#Intent;scheme=oddity;package=com.oddity.trivia;S.browser_fallback_url=" + encodeURIComponent(play) + ";end"
+    : "oddity://challenge?" + query;
+})();
+</script>
+</body>
+</html>
