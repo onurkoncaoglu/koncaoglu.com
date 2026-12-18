@@ -20,8 +20,10 @@
       When the game starts for the first time it asks for your year of birth, and it uses the answer only on your device
       to decide which ads may be shown and whether purchases need a grown-up's help. The free version shows ads provided by
       <strong>Google AdMob</strong> to players aged 13 and over (and, on Android only, optional reward videos for younger
-      players). We do not use any analytics or tracking service of our own, we do not sell personal data, and we do not
-      receive your personal data from Google or Apple.</p>
+      players). From version 1.1 the game also uses <strong>Google Analytics for Firebase</strong> and <strong>Firebase
+      Crashlytics</strong> to count how the game is played and to fix crashes, without the advertising ID and without names
+      or contact details (see “Analytics and crash reports”). We do not sell personal data, and we do not receive your
+      personal data from Google or Apple.</p>
 
     <h2>Information stored on your device</h2>
     <p>To let you continue where you left off, the game saves the following <em>only on your device</em>: your coins,
@@ -55,18 +57,22 @@
       anyone, and we do not ask for names, e-mail addresses, photos, contacts or precise location. For players who say they
       are under 13 (or skip the question):</p>
     <ul>
-      <li><strong>iOS:</strong> no ads of any kind are shown and the ad SDK is never started. No third-party analytics.</li>
+      <li><strong>iOS:</strong> no ads of any kind are shown and the ad SDK is never started. No analytics and no crash
+        reports are sent.</li>
       <li><strong>Android:</strong> no full-screen ads. The player may choose to watch a reward video for a boost. Those
         requests are marked as child-directed (COPPA) and under the age of consent (GDPR), so Google AdMob does not use them
         for personalised or interest-based advertising, limits the data it processes accordingly, and only serves ads
-        rated G. AdMob takes part in Google Play's Families Self-Certified Ads SDK Program.</li>
+        rated G. AdMob takes part in Google Play's Families Self-Certified Ads SDK Program. Game analytics and crash reports
+        (below) are sent only for running and improving the game, never with the advertising ID or the Android ID, and are
+        never used for advertising.</li>
       <li>Every purchase is behind a parent gate (a question for a grown-up), and purchases themselves are handled by the
         app store with its own parental controls.</li>
       <li>There is no chat, no sharing of user content and no social features.</li>
     </ul>
     <p>Parents or guardians who have questions, or who believe their child's information has been collected, can contact
-      us at the address below. Because we hold no data on any server, deleting the app removes everything we could
-      otherwise refer to; ad data held by Google can be managed in Google's ad settings.</p>
+      us at the address below. We hold no data on any server of our own, so deleting the app removes everything stored by
+      the game. Analytics data held by Google is tied only to a random app instance ID, never to a name, and expires as
+      described below; ad data held by Google can be managed in Google's ad settings.</p>
 
     <h2>Purchases</h2>
     <p>Purchases (Starter Pack, No Ads, Auto Dart, Double Income) are one-time purchases processed by Google Play or the
@@ -78,14 +84,42 @@
       a Lucky Hour starts). They are created on the device itself; no push service or notification token is used. You can
       turn them off in Shop › Settings or in your device settings.</p>
 
-    <h2>Crash reports</h2>
-    <p>Snoozoo contains no crash reporting or analytics SDK. If you agreed in your device settings to share diagnostics with
-      Google or Apple, they may give us anonymous, aggregated crash statistics.</p>
+    <h2>Analytics and crash reports</h2>
+    <p>From version 1.1, Snoozoo uses Google Analytics for Firebase and Firebase Crashlytics, services of Google
+      (<a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>). They tell us, as counts and
+      trends, how the game is played and where it breaks, so we can balance it and fix bugs. What is sent: game events (for
+      example a first catch, a new zone, an upgrade, a daily gift, a reward video watched, a product owned), the screen you
+      are on, your age group (under 13 or not, never the year), the game's language, an app instance ID created by the SDK,
+      the device model, operating system and app version, approximate location derived from the IP address (the IP address
+      itself is not stored by Analytics), and for crashes the technical crash details. What is not sent: your name, e-mail,
+      contacts, photos, precise location, your year of birth, the advertising ID or the Android ID. Ad personalisation and ad
+      storage are turned off in Analytics, and the data is not used for advertising.</p>
+    <ul>
+      <li><strong>Android:</strong> sent for all players, including players under 13, only for the purposes above.</li>
+      <li><strong>iOS:</strong> sent only for players aged 13 and over. Nothing is sent before the age question is answered
+        or for younger players.</li>
+    </ul>
+    <p>Google keeps this data for a limited time (event data for at most 14 months). Uninstalling the game resets the app
+      instance ID. If you agreed in your device settings to share diagnostics with Google or Apple, they may also give us
+      anonymous, aggregated crash statistics.</p>
+
+    <h2>Game Center, Google Play Games and cloud save</h2>
+    <p>From version 1.1, players aged 13 and over can sign in to Game Center (iOS) or Google Play Games (Android) from
+      Shop › Settings. The game then reports achievements and leaderboard scores (atlas entries, New Zoo stars, animals
+      caught) and keeps a copy of your game progress in your Game Center (iCloud) or Google Play Games account, so it can
+      be restored on another device. This data goes to Apple or Google under your account with them and their privacy
+      policies; we receive no personal data from it. Players under 13, or whose age is unknown, never reach these
+      services.</p>
+
+    <h2>Sharing a catch</h2>
+    <p>When you tap Share on a rare catch, the game makes a picture of the animal on your device and opens your device's
+      own share sheet. Nothing is sent unless you choose where to share it. For players under 13 sharing is behind the
+      parent gate.</p>
 
     <h2>Your rights</h2>
     <p>Depending on where you live (for example under the GDPR, the UK GDPR, the CCPA or the Turkish KVKK) you may have the
       right to access, correct or delete personal data and to object to its processing. We do not hold personal data about
-      you; for data processed by Google for ads, see
+      you on any server of our own; for data processed by Google for ads, see
       <a href="https://myadcenter.google.com/">My Ad Center</a> and the Google Privacy Policy. You can also write to us.</p>
 
     <h2>Changes</h2>
@@ -101,8 +135,10 @@
       ulaşmaz. Oyun ilk açıldığında doğum yılını sorar; cevabı yalnızca cihazında, hangi reklamların gösterilebileceğine ve
       satın almalarda bir yetişkinin yardımı gerekip gerekmediğine karar vermek için kullanır. Ücretsiz sürüm 13 yaş ve
       üzeri oyunculara <strong>Google AdMob</strong> reklamları gösterir (yalnızca Android'de, daha küçük oyunculara isteğe
-      bağlı ödüllü videolar). Kendimize ait bir analitik veya izleme hizmeti kullanmayız, kişisel verileri satmayız ve Google
-      ya da Apple'dan kişisel verilerini almayız.</p>
+      bağlı ödüllü videolar). 1.1 sürümünden itibaren oyun, nasıl oynandığını saymak ve çökmeleri düzeltmek için
+      <strong>Google Analytics for Firebase</strong> ve <strong>Firebase Crashlytics</strong> da kullanır; reklam kimliği,
+      ad veya iletişim bilgisi gönderilmez (bkz. “Analitik ve hata raporları”). Kişisel verileri satmayız ve Google ya da
+      Apple'dan kişisel verilerini almayız.</p>
 
     <h2>Cihazında saklanan bilgiler</h2>
     <p>Kaldığın yerden devam edebilmen için oyun şunları <em>yalnızca cihazında</em> saklar: paran, menzilin ve
@@ -135,18 +171,23 @@
       adresi, fotoğraf, kişiler veya kesin konum istemeyiz. 13 yaş altı olduğunu söyleyen (ya da soruyu geçen) oyuncular
       için:</p>
     <ul>
-      <li><strong>iOS:</strong> hiçbir reklam gösterilmez ve reklam kütüphanesi hiç başlatılmaz. Üçüncü taraf analitik yoktur.</li>
+      <li><strong>iOS:</strong> hiçbir reklam gösterilmez ve reklam kütüphanesi hiç başlatılmaz. Analitik ve hata raporu
+        gönderilmez.</li>
       <li><strong>Android:</strong> tam ekran reklam yoktur. Oyuncu bir bonus için ödüllü video izlemeyi seçebilir. Bu
         istekler çocuğa yönelik (COPPA) ve onay yaşının altında (GDPR) diye işaretlenir; böylece Google AdMob bunları
         kişiselleştirilmiş veya ilgi alanına dayalı reklam için kullanmaz, işlediği veriyi buna göre sınırlar ve yalnızca G
-        dereceli reklam gösterir. AdMob, Google Play'in aile politikasına uygunluğunu kendi beyan eden reklam SDK'ları programındadır.</li>
+        dereceli reklam gösterir. AdMob, Google Play'in aile politikasına uygunluğunu kendi beyan eden reklam SDK'ları programındadır.
+        Oyun analitiği ve hata raporları (aşağıda) yalnızca oyunu çalıştırmak ve geliştirmek için gönderilir; reklam kimliği
+        veya Android kimliği hiçbir zaman eklenmez ve reklam için kullanılmaz.</li>
       <li>Her satın alma bir ebeveyn kapısının (bir yetişkine sorulan soru) arkasındadır; satın almaların kendisi de kendi
         ebeveyn denetimleri olan uygulama mağazası tarafından yapılır.</li>
       <li>Sohbet, kullanıcı içeriği paylaşımı veya sosyal özellik yoktur.</li>
     </ul>
     <p>Sorusu olan ya da çocuğunun bilgilerinin toplandığını düşünen ebeveyn veya vasiler aşağıdaki adresten bize
-      ulaşabilir. Hiçbir sunucuda veri tutmadığımız için uygulamayı silmek, başvurabileceğimiz her şeyi kaldırır; Google'ın
-      reklam için tuttuğu veriler Google'ın reklam ayarlarından yönetilebilir.</p>
+      ulaşabilir. Kendi sunucumuzda veri tutmayız; uygulamayı silmek oyunun sakladığı her şeyi kaldırır. Google'ın tuttuğu
+      analitik veriler yalnızca rastgele bir uygulama örneği kimliğine bağlıdır, hiçbir zaman bir ada bağlanmaz ve aşağıda
+      anlatıldığı gibi süresi dolunca silinir; Google'ın reklam için tuttuğu veriler Google'ın reklam ayarlarından
+      yönetilebilir.</p>
 
     <h2>Satın almalar</h2>
     <p>Satın almalar (Starter Pack, No Ads, Auto Dart, Double Income) Google Play veya App Store tarafından işlenen tek
@@ -158,13 +199,42 @@
       Bunlar cihazın kendisinde oluşturulur; anlık bildirim hizmeti veya bildirim kimliği kullanılmaz. Shop › Settings
       bölümünden ya da cihaz ayarlarından kapatabilirsin.</p>
 
-    <h2>Hata raporları</h2>
-    <p>Snoozoo'da hata raporlama veya analitik kütüphanesi yoktur. Cihaz ayarlarında Google veya Apple ile tanılama
-      verisi paylaşmayı kabul ettiysen, bize anonim ve toplu çökme istatistikleri verebilirler.</p>
+    <h2>Analitik ve hata raporları</h2>
+    <p>1.1 sürümünden itibaren Snoozoo, Google'ın hizmetleri olan Google Analytics for Firebase ve Firebase Crashlytics'i
+      kullanır (<a href="https://firebase.google.com/support/privacy">Firebase gizlilik bilgileri</a>). Bunlar bize oyunun
+      nasıl oynandığını ve nerede bozulduğunu sayılar ve eğilimler olarak gösterir; oyunu dengelemek ve hataları düzeltmek
+      için kullanırız. Gönderilenler: oyun olayları (ör. ilk yakalama, yeni bölge, yükseltme, günlük hediye, izlenen ödüllü
+      video, sahip olunan ürün), açık olan ekran, yaş grubun (13 altı mı değil mi; yıl asla), oyunun dili, SDK'nın oluşturduğu
+      bir uygulama örneği kimliği, cihaz modeli, işletim sistemi ve uygulama sürümü, IP adresinden çıkarılan yaklaşık konum
+      (IP adresinin kendisi Analytics tarafından saklanmaz) ve çökmelerde teknik çökme ayrıntıları. Gönderilmeyenler: adın,
+      e-postan, kişilerin, fotoğrafların, kesin konumun, doğum yılın, reklam kimliği ve Android kimliği. Analytics'te reklam
+      kişiselleştirme ve reklam depolama kapalıdır; veriler reklam için kullanılmaz.</p>
+    <ul>
+      <li><strong>Android:</strong> 13 yaş altı dahil tüm oyuncular için, yalnızca yukarıdaki amaçlarla gönderilir.</li>
+      <li><strong>iOS:</strong> yalnızca 13 yaş ve üzeri oyuncular için gönderilir. Yaş sorusu cevaplanmadan önce ve daha
+        küçük oyuncular için hiçbir şey gönderilmez.</li>
+    </ul>
+    <p>Google bu verileri sınırlı bir süre tutar (olay verileri en fazla 14 ay). Oyunu kaldırmak uygulama örneği kimliğini
+      sıfırlar. Cihaz ayarlarında Google veya Apple ile tanılama verisi paylaşmayı kabul ettiysen, bize ayrıca anonim ve
+      toplu çökme istatistikleri verebilirler.</p>
+
+    <h2>Game Center, Google Play Games ve bulut kaydı</h2>
+    <p>1.1 sürümünden itibaren 13 yaş ve üzeri oyuncular Shop › Settings bölümünden Game Center'a (iOS) veya Google Play
+      Games'e (Android) giriş yapabilir. Oyun bu durumda başarımları ve sıralama puanlarını (atlas kayıtları, Yeni Bahçe
+      yıldızları, yakalanan hayvanlar) bildirir ve oyun ilerlemenin bir kopyasını Game Center (iCloud) veya Google Play
+      Games hesabında saklar; böylece başka bir cihazda geri yüklenebilir. Bu veriler Apple'a veya Google'a, onlardaki
+      hesabın altında ve onların gizlilik politikalarına göre gider; biz bundan kişisel veri almayız. 13 yaşından küçük
+      ya da yaşı bilinmeyen oyuncular bu hizmetlere hiç ulaşmaz.</p>
+
+    <h2>Bir yakalamayı paylaşmak</h2>
+    <p>Nadir bir yakalamada Paylaş'a dokunduğunda oyun hayvanın resmini cihazında hazırlar ve cihazın kendi paylaşım
+      ekranını açar. Nereye paylaşacağını sen seçmedikçe hiçbir şey gönderilmez. 13 yaşından küçük oyuncular için paylaşım
+      ebeveyn kilidinin arkasındadır.</p>
 
     <h2>Hakların</h2>
     <p>Yaşadığın yere göre (ör. KVKK, GDPR, Birleşik Krallık GDPR'ı veya CCPA kapsamında) kişisel verilere erişme, onları
-      düzeltme veya silme ve işlenmelerine itiraz etme hakkın olabilir. Senin hakkında kişisel veri tutmayız; Google'ın
+      düzeltme veya silme ve işlenmelerine itiraz etme hakkın olabilir. Kendi sunucumuzda senin hakkında kişisel veri
+      tutmayız; Google'ın
       reklam için işlediği veriler için <a href="https://myadcenter.google.com/">Reklam Merkezim</a> sayfasına ve Google
       Gizlilik Politikası'na bakabilirsin. Bize de yazabilirsin.</p>
 
