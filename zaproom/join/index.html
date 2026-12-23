@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Laser duel in Zaproom</title>
+<meta name="description" content="Your friend invites you to a laser duel. Open the room in Zaproom, or get the free game.">
+<meta property="og:title" content="Laser duel in Zaproom?">
+<meta property="og:description" content="Two phones, one room, 3 minutes. Tap to join your friend's room.">
+<meta property="og:image" content="https://koncaoglu.com/zaproom/icon.png">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>main{max-width:560px;text-align:center}.icon{width:112px;height:112px;border-radius:26px;box-shadow:0 0 40px #ff4fc266}h1{font-size:30px;line-height:1.2;margin:18px 0}
+.code{font-size:76px;font-weight:800;letter-spacing:.18em;margin:0 -.18em 0 0;color:#5ff2ff;line-height:1.15}.btn{display:block;margin:18px auto 0;max-width:420px;padding:16px 20px;font-size:18px}.get{background:#1d1950;color:#5ff2ff;border:1px solid #5ff2ff66}.how{margin-top:24px}[hidden]{display:none!important}</style>
+</head>
+<body>
+<main>
+<img class="icon" src="../icon.png" alt="Zaproom">
+<h1 id="h">Laser duel in Zaproom?</h1>
+<div id="room" hidden><p id="codeword"></p><p class="code" id="code"></p></div>
+<a class="btn" id="open" hidden></a>
+<a class="btn get" id="get" href="https://play.google.com/store/apps/details?id=com.zaproom.game&amp;utm_source=website&amp;utm_campaign=invite">Get the game on Google Play</a>
+<p class="how" id="how"></p>
+</main>
+<footer><a href="../">Zaproom</a> · <a href="../privacy-policy.html">Privacy Policy</a></footer>
+<script>
+var T = {"en": {"h": "Your friend wants a laser duel", "code": "Room code", "open": "OPEN THE ROOM", "get": "GET THE GAME (FREE)", "soon": "Coming soon to the App Store", "how": "No game yet? Install it, then come back and tap OPEN THE ROOM. Or tap DUEL in the game and enter the code.", "none": "Zaproom: laser duels with your phones", "scan": "On a computer? Open this page on your phone."}, "tr": {"h": "Arkadaşın seni lazer düellosuna çağırıyor", "code": "Oda kodu", "open": "ODAYI AÇ", "get": "OYUNU İNDİR (ÜCRETSİZ)", "soon": "Yakında App Store’da", "how": "Oyun yok mu? İndir, sonra buraya dönüp ODAYI AÇ’a dokun. Ya da oyunda DÜELLO’ya dokunup kodu gir.", "none": "Zaproom: telefonlarla lazer düellosu", "scan": "Bilgisayarda mısın? Bu sayfayı telefonunda aç."}, "pt": {"h": "Seu amigo quer um duelo de laser", "code": "Código da sala", "open": "ABRIR A SALA", "get": "BAIXAR O JOGO (GRÁTIS)", "soon": "Em breve na App Store", "how": "Ainda não tem o jogo? Instale, volte aqui e toque em ABRIR A SALA. Ou toque em DUELO no jogo e digite o código.", "none": "Zaproom: duelos de laser com o celular", "scan": "No computador? Abra esta página no celular."}, "es": {"h": "Tu amigo quiere un duelo láser", "code": "Código de la sala", "open": "ABRIR LA SALA", "get": "DESCARGAR EL JUEGO (GRATIS)", "soon": "Próximamente en el App Store", "how": "¿Aún no tienes el juego? Instálalo, vuelve aquí y toca ABRIR LA SALA. O toca DUEL en el juego y escribe el código.", "none": "Zaproom: duelos láser con el móvil", "scan": "¿Estás en un ordenador? Abre esta página en el móvil."}, "ja": {"h": "友だちがレーザー対決に誘っています", "code": "部屋のコード", "open": "部屋を開く", "get": "ゲームを入手（無料）", "soon": "App Storeで近日公開", "how": "まだゲームがない場合は、インストールしてからこのページに戻り「部屋を開く」をタップしてください。ゲーム内の「対決」からコードを入力することもできます。", "none": "Zaproom：スマホでレーザー対決", "scan": "パソコンの方は、スマホでこのページを開いてください。"}}, PLAY = "https://play.google.com/store/apps/details?id=com.zaproom.game&utm_source=website&utm_campaign=invite", APPLE = "";
+var lang = (navigator.languages || [navigator.language || 'en']).map(function (l) { return l.slice(0, 2).toLowerCase(); }).find(function (l) { return T[l]; }) || 'en', t = T[lang];
+var $ = function (id) { return document.getElementById(id); };
+var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1), android = /Android/.test(navigator.userAgent);
+function show() {
+  var m = /^#(?:c=)?(\d{4})$/.exec(location.hash), code = m && m[1];
+  document.documentElement.lang = lang;
+  $('h').textContent = code ? t.h : t.none;
+  $('room').hidden = !code; $('codeword').textContent = t.code; $('code').textContent = code || '';
+  $('open').hidden = !code || !(ios || android); $('open').textContent = t.open;
+  if (code) $('open').href = android ? 'intent://join/' + code + '#Intent;scheme=zaproom;package=com.zaproom.game;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end' : 'zaproom://join/' + code;
+  var store = ios ? APPLE : PLAY;
+  $('get').textContent = store ? t.get : t.soon;
+  if (store) $('get').href = store; else $('get').removeAttribute('href');
+  $('how').textContent = !(ios || android) ? t.scan : code ? t.how : '';
+}
+addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>
