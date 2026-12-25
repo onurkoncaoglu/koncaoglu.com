@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Get Snipkin</title>
+<meta property="og:title" content="Snipkin">
+<meta property="og:description" content="Snip the jellies, fill the box. A free block puzzle.">
+<meta property="og:image" content="https://koncaoglu.com/snipkin/icon.png">
+<link rel="icon" href="../icon.png">
+<link rel="canonical" href="https://koncaoglu.com/snipkin/">
+<style>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#ffe3ea; color:#54283c;
+         font:16px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; text-align:center; }
+  main { padding:32px 20px; max-width:420px; }
+  img { width:96px; height:96px; border-radius:22px; box-shadow:0 8px 24px rgba(84,40,60,.25); }
+  h1 { font-size:1.6rem; margin:16px 0 20px; }
+  .btn { display:block; margin:10px 0; padding:14px 20px; border-radius:999px; background:#54283c; color:#fff; font-weight:700; text-decoration:none; }
+  .soon { background:#fff; color:#54283c; }
+  a.more { color:#54283c; font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../icon.png" alt="Snipkin">
+  <h1>Snipkin</h1>
+  <a class="btn" id="play" href="https://play.google.com/store/apps/details?id=com.snipkin.game&amp;utm_source=link&amp;utm_campaign=get">Get it on Google Play</a>
+  <span class="btn soon" id="ios">Coming soon to the App Store</span>
+  <br><a class="more" href="../">More about Snipkin</a>
+</main>
+<script>
+// koncaoglu.com/snipkin/get/?s=<source>&c=<campaign> : one link for the game's share button and places that take a single link.
+// Android goes to Google Play (utm_source = s, utm_campaign = c, default get), iPhone/iPad to the App Store, anything else sees both buttons.
+// Set IOS_LIVE to true once the App Store page is public; until then iPhones stay here and read "coming soon".
+(function () {
+  var IOS_LIVE = false;
+  var q = new URLSearchParams(location.search);
+  function clean(v, d) { return (v || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40) || d; }
+  var s = clean(q.get("s"), "link"), c = clean(q.get("c"), "get");
+  // utm_* is for Play Console's own report, referrer is what the installed game (Firebase) gets to read
+  var play = "https://play.google.com/store/apps/details?id=com.snipkin.game&utm_source=" + s + "&utm_campaign=" + c +
+    "&referrer=" + encodeURIComponent("utm_source=" + s + "&utm_campaign=" + c);
+  var ios = "https://apps.apple.com/app/id6851577945";
+  document.getElementById("play").href = play;
+  if (IOS_LIVE) {
+    var a = document.createElement("a");
+    a.className = "btn"; a.href = ios; a.textContent = "Download on the App Store";
+    document.getElementById("ios").replaceWith(a);
+  }
+  var ua = navigator.userAgent;
+  // iPadOS reports itself as a Mac with touch
+  var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (apple) { if (IOS_LIVE) location.replace(ios); }
+  else if (/Android/.test(ua)) location.replace(play);
+})();
+</script>
+</body>
+</html>
