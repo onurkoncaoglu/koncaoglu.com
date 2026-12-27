@@ -9,3 +9,4 @@ Sitemap: https://koncaoglu.com/oddity/sitemap.xml
 Sitemap: https://koncaoglu.com/snoozoo/sitemap.xml
 Sitemap: https://koncaoglu.com/poolrooms-hop/sitemap.xml
 Sitemap: https://koncaoglu.com/zaproom/sitemap.xml
+Sitemap: https://koncaoglu.com/snipkin/sitemap.xml
