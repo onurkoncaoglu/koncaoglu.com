@@ -11,7 +11,7 @@
 <body class="policy">
 <main>
   <h1>Snoozoo</h1>
-  <div class="muted">Privacy Policy · Gizlilik Politikası — effective / yürürlük: 15 December 2026</div>
+  <div class="muted">Privacy Policy · Gizlilik Politikası — effective / yürürlük: 28 December 2026</div>
   <nav class="lang"><a href="./">← Snoozoo</a><a href="#en">English</a><a href="#tr">Türkçe</a></nav>
 
   <section id="en" lang="en">
@@ -35,9 +35,28 @@
       Uninstalling the game, or clearing its data, deletes it.</p>
 
     <h2>Year of birth</h2>
-    <p>The age question has no default answer and no hint. The year you pick stays on your device. The only thing that
-      leaves the device is a yes/no signal to Google AdMob (Android) that ad requests must be treated as child-directed,
+    <p>The age question has no default answer and no hint. The year you pick stays on your device. Apart from the age group described under
+      “Analytics and crash reports”, the only thing that leaves the device is a yes/no signal to Google AdMob (Android) that ad requests must be treated as child-directed,
       as described below. Players who do not answer are treated as under 13.</p>
+
+    <h2>Age range from your app store</h2>
+    <p>From version 1.2.2, the game can use the age range that Google Play (Play Age Signals) or Apple (Declared Age
+      Range) holds for you. Some laws, for example in California, Texas and Brazil, require apps to ask for it. Each
+      time the game starts, it first checks with the store or the operating system whether such a law applies to you.
+      Only if it does, the game asks for your age range; depending on where you live, the store may first ask you or a
+      parent whether to share it. Everywhere else the game does not ask for your age range.</p>
+    <p>The game reads only the range (for example under 13, or 13 to 15), not your date of birth, and uses it for one
+      thing: if the range starts below 13, the rules under “Children under 13” apply, whatever year was picked in the
+      game. If the answer arrives while you are playing, they apply from that moment. An older range never switches
+      those rules off for a player who picked a younger year, and we never ask you to change the year.</p>
+    <p>We do not receive the age range. It is not sent to analytics or crash reports, it is not part of your saved
+      game or its cloud copy, and it is not used for advertising, marketing or profiling. When the children's rules
+      apply, ad requests on Android are marked as child-directed, exactly as for a player who picked a year under 13,
+      and on iOS no ads are requested and no analytics are sent.</p>
+    <p>The age range itself is not stored. If the store says you are under 13, the game keeps an empty file on your
+      device that marks only this, so that the children's rules stay on when the store cannot be reached. The file is
+      left out of device backups. It is deleted when the store later reports an age of 13 or over, when you clear the
+      game's data or when you uninstall the game.</p>
 
     <h2>Advertising for players aged 13 and over</h2>
     <p>Ads are served by Google AdMob (<a href="https://policies.google.com/privacy">Google Privacy Policy</a>,
@@ -55,9 +74,10 @@
     <h2>Children under 13</h2>
     <p>Snoozoo is made for a general audience, including children. We do not knowingly collect personal information from
       anyone, and we do not ask for names, e-mail addresses, photos, contacts or precise location. For players who say they
-      are under 13 (or skip the question):</p>
+      are under 13 (or skip the question), or whose app store says so:</p>
     <ul>
-      <li><strong>iOS:</strong> no ads of any kind are shown and the ad SDK is never started. No analytics and no crash
+      <li><strong>iOS:</strong> no ads of any kind are shown and the ad SDK is never started, or is stopped if the
+        store's answer arrives later. No analytics and no crash
         reports are sent.</li>
       <li><strong>Android:</strong> no full-screen ads. The player may choose to watch a reward video for a boost. Those
         requests are marked as child-directed (COPPA) and under the age of consent (GDPR), so Google AdMob does not use them
@@ -89,7 +109,7 @@
       (<a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>). They tell us, as counts and
       trends, how the game is played and where it breaks, so we can balance it and fix bugs. What is sent: game events (for
       example a first catch, a new zone, an upgrade, a daily gift, a reward video watched, a product owned), the screen you
-      are on, your age group (under 13 or not, never the year), the game's language, an app instance ID created by the SDK,
+      are on, your age group (under 13 or not, based only on the year you picked, never the year itself), the game's language, an app instance ID created by the SDK,
       the device model, operating system and app version, approximate location derived from the IP address (the IP address
       itself is not stored by Analytics), and for crashes the technical crash details. What is not sent: your name, e-mail,
       contacts, photos, precise location, your year of birth, the advertising ID or the Android ID. Ad personalisation and ad
@@ -109,7 +129,7 @@
       caught) and keeps a copy of your game progress in your Game Center (iCloud) or Google Play Games account, so it can
       be restored on another device. This data goes to Apple or Google under your account with them and their privacy
       policies; we receive no personal data from it. Players under 13, or whose age is unknown, never reach these
-      services.</p>
+      services; if the store's answer arrives later, the game disconnects from them.</p>
 
     <h2>Sharing a catch</h2>
     <p>When you tap Share on a rare catch, the game makes a picture of the animal on your device and opens your device's
@@ -150,9 +170,29 @@
       yönetilir. Oyunu kaldırdığında ya da verilerini temizlediğinde bu bilgiler silinir.</p>
 
     <h2>Doğum yılı</h2>
-    <p>Yaş sorusunda önceden seçili bir cevap ya da ipucu yoktur. Seçtiğin yıl cihazında kalır. Cihazdan çıkan tek şey,
-      aşağıda anlatıldığı gibi Google AdMob'a (Android) reklam isteklerinin çocuğa yönelik sayılması gerektiğini bildiren
+    <p>Yaş sorusunda önceden seçili bir cevap ya da ipucu yoktur. Seçtiğin yıl cihazında kalır. “Analitik ve hata raporları”
+      bölümünde anlatılan yaş grubu dışında cihazdan çıkan tek şey, aşağıda anlatıldığı gibi Google AdMob'a (Android) reklam isteklerinin çocuğa yönelik sayılması gerektiğini bildiren
       evet/hayır işaretidir. Soruyu cevaplamayan oyuncular 13 yaş altı sayılır.</p>
+
+    <h2>Uygulama mağazandan gelen yaş aralığı</h2>
+    <p>1.2.2 sürümünden itibaren oyun, Google Play'in (Play Age Signals) veya Apple'ın (Declared Age Range) senin için
+      tuttuğu yaş aralığını kullanabilir. Kaliforniya, Teksas ve Brezilya gibi bazı yerlerdeki yasalar uygulamaların
+      bunu istemesini zorunlu kılar. Oyun her açılışta önce mağazaya ya da işletim sistemine senin için böyle bir
+      yasanın geçerli olup olmadığını sorar. Yalnızca geçerliyse yaş aralığını ister; yaşadığın yere göre mağaza bunu
+      paylaşmayı önce sana ya da bir ebeveynine sorabilir. Diğer her yerde oyun yaş aralığını istemez.</p>
+    <p>Oyun doğum tarihini değil, yalnızca aralığı okur (ör. 13 yaş altı ya da 13-15) ve tek bir şey için kullanır:
+      aralık 13 yaşın altında başlıyorsa, oyunda hangi yıl seçilmiş olursa olsun “13 yaş altı çocuklar” bölümündeki
+      kurallar geçerli olur. Cevap oyun sırasında gelirse kurallar o andan itibaren uygulanır. Daha büyük bir yaş
+      aralığı, daha küçük bir yıl seçen oyuncu için bu kuralları kaldırmaz ve senden seçtiğin yılı değiştirmeni
+      istemeyiz.</p>
+    <p>Yaş aralığı bize ulaşmaz. Analitiğe ya da hata raporlarına gönderilmez, oyun kaydında ve onun buluttaki
+      kopyasında yer almaz; reklam, pazarlama veya profil çıkarma için kullanılmaz. Çocuk kuralları geçerli olduğunda
+      Android'deki reklam istekleri, 13 yaş altı bir yıl seçen oyuncudaki gibi çocuğa yönelik diye işaretlenir; iOS'ta
+      ise reklam istenmez ve analitik gönderilmez.</p>
+    <p>Yaş aralığının kendisi saklanmaz. Mağaza 13 yaşından küçük olduğunu söylerse oyun cihazında yalnızca bunu
+      belirten boş bir dosya tutar; böylece mağazaya ulaşılamadığında da çocuk kuralları açık kalır. Bu dosya cihaz
+      yedeklerine girmez. Mağaza daha sonra 13 yaş ve üzerini bildirdiğinde, oyunun verilerini temizlediğinde ya da
+      oyunu kaldırdığında silinir.</p>
 
     <h2>13 yaş ve üzeri oyuncular için reklamlar</h2>
     <p>Reklamlar Google AdMob tarafından sunulur (<a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik
@@ -168,10 +208,11 @@
 
     <h2>13 yaş altı çocuklar</h2>
     <p>Snoozoo, çocuklar da dahil genel bir kitle için yapılmıştır. Kimseden bilerek kişisel bilgi toplamayız; ad, e-posta
-      adresi, fotoğraf, kişiler veya kesin konum istemeyiz. 13 yaş altı olduğunu söyleyen (ya da soruyu geçen) oyuncular
-      için:</p>
+      adresi, fotoğraf, kişiler veya kesin konum istemeyiz. 13 yaş altı olduğunu söyleyen (ya da soruyu geçen)
+      veya mağazası böyle bildiren oyuncular için:</p>
     <ul>
-      <li><strong>iOS:</strong> hiçbir reklam gösterilmez ve reklam kütüphanesi hiç başlatılmaz. Analitik ve hata raporu
+      <li><strong>iOS:</strong> hiçbir reklam gösterilmez ve reklam kütüphanesi hiç başlatılmaz ya da
+        mağazanın cevabı sonra gelirse durdurulur. Analitik ve hata raporu
         gönderilmez.</li>
       <li><strong>Android:</strong> tam ekran reklam yoktur. Oyuncu bir bonus için ödüllü video izlemeyi seçebilir. Bu
         istekler çocuğa yönelik (COPPA) ve onay yaşının altında (GDPR) diye işaretlenir; böylece Google AdMob bunları
@@ -204,7 +245,7 @@
       kullanır (<a href="https://firebase.google.com/support/privacy">Firebase gizlilik bilgileri</a>). Bunlar bize oyunun
       nasıl oynandığını ve nerede bozulduğunu sayılar ve eğilimler olarak gösterir; oyunu dengelemek ve hataları düzeltmek
       için kullanırız. Gönderilenler: oyun olayları (ör. ilk yakalama, yeni bölge, yükseltme, günlük hediye, izlenen ödüllü
-      video, sahip olunan ürün), açık olan ekran, yaş grubun (13 altı mı değil mi; yıl asla), oyunun dili, SDK'nın oluşturduğu
+      video, sahip olunan ürün), açık olan ekran, yaş grubun (13 altı mı değil mi, yalnızca seçtiğin yıla göre; yılın kendisi asla), oyunun dili, SDK'nın oluşturduğu
       bir uygulama örneği kimliği, cihaz modeli, işletim sistemi ve uygulama sürümü, IP adresinden çıkarılan yaklaşık konum
       (IP adresinin kendisi Analytics tarafından saklanmaz) ve çökmelerde teknik çökme ayrıntıları. Gönderilmeyenler: adın,
       e-postan, kişilerin, fotoğrafların, kesin konumun, doğum yılın, reklam kimliği ve Android kimliği. Analytics'te reklam
@@ -224,7 +265,7 @@
       yıldızları, yakalanan hayvanlar) bildirir ve oyun ilerlemenin bir kopyasını Game Center (iCloud) veya Google Play
       Games hesabında saklar; böylece başka bir cihazda geri yüklenebilir. Bu veriler Apple'a veya Google'a, onlardaki
       hesabın altında ve onların gizlilik politikalarına göre gider; biz bundan kişisel veri almayız. 13 yaşından küçük
-      ya da yaşı bilinmeyen oyuncular bu hizmetlere hiç ulaşmaz.</p>
+      ya da yaşı bilinmeyen oyuncular bu hizmetlere hiç ulaşmaz; mağazanın cevabı sonra gelirse oyun bağlantıyı keser.</p>
 
     <h2>Bir yakalamayı paylaşmak</h2>
     <p>Nadir bir yakalamada Paylaş'a dokunduğunda oyun hayvanın resmini cihazında hazırlar ve cihazın kendi paylaşım
