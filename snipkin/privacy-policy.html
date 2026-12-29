@@ -32,7 +32,7 @@
 <main>
   <header><img src="icon.png" alt=""><div>
     <h1>Snipkin</h1>
-    <div class="muted">Privacy Policy · Gizlilik Politikası<br>Effective / Yürürlük: 28 December 2026 / 28 Aralık 2026</div>
+    <div class="muted">Privacy Policy · Gizlilik Politikası<br>Effective / Yürürlük: 29 December 2026 / 29 Aralık 2026</div>
   </div></header>
   <nav><a href="#en">English</a><a href="#tr">Türkçe</a></nav>
 
@@ -57,11 +57,30 @@
       handles under its own privacy policy.</p>
 
     <h2>Year of birth</h2>
-    <p>At the first start the game asks for your year of birth. The year stays on your device. It decides which ads may be
+    <p>At the first start the game asks for your year of birth. The year stays on your device. Together with the age range described below, it decides which ads may be
       shown, whether leaderboards and statistics are available, and whether a purchase needs a grown-up. Because we ask only for
       the year, you count as under 13 until the end of the year in which you turn 13. Until the question is answered there
       are no ads, no leaderboards and no statistics. On Android, Google AdMob is told that a request must be treated as
       child-directed; the year itself is never sent.</p>
+
+    <h2>Age range from your app store</h2>
+    <p>From version 1.2.4, the game can use the age range that Google Play (Play Age Signals) or Apple (Declared Age
+      Range) holds for you. Some laws, for example in California, Texas and Brazil, require apps to ask for it. Each
+      time the game starts, it first checks with the store or the operating system whether such a law applies to you.
+      Only if it does, the game asks for your age range; depending on where you live, the store may first ask you or a
+      parent whether to share it. Everywhere else the game does not ask for your age range.</p>
+    <p>The game reads only the range (for example under 13, or 13 to 15), not your date of birth, and uses it for one
+      thing: if the range starts below 13, the rules under “Children under 13” apply, whatever year was typed in the
+      game. If the answer arrives while you are playing, they apply from that moment. An older range never switches
+      those rules off for a player who typed a younger year, and we never ask you to change the year.</p>
+    <p>We do not receive the age range. It is not sent to analytics or crash reports, it is not part of your saved
+      game or its cloud copy, and it is not used for advertising, marketing or profiling. When the children's rules
+      apply, ad requests on Android are marked as child-directed, exactly as for a player who typed a year under 13,
+      and on iOS no ads are requested and no analytics are sent.</p>
+    <p>The age range itself is not stored. If the store says you are under 13, the game keeps an empty file on your
+      device that marks only this, so that the children's rules stay on when the store cannot be reached. The file is
+      left out of device backups. It is deleted when the store later reports an age of 13 or over, when you clear the
+      game's data or when you uninstall the game.</p>
 
     <h2>Advertising</h2>
     <p>Ads are served by Google AdMob (<a href="https://policies.google.com/privacy">Google Privacy Policy</a>,
@@ -83,9 +102,10 @@
 
     <h2>Children under 13</h2>
     <p>Snipkin is made for a general audience and is not directed at children. Because younger players may still open it, the
-      following applies to everyone whose answer makes them under 13:</p>
+      following applies to everyone whose answer makes them under 13, or whose app store says so:</p>
     <ul>
-      <li><strong>iPhone and iPad:</strong> no ads of any kind.</li>
+      <li><strong>iPhone and iPad:</strong> no ads of any kind. If the store's answer arrives later, loaded ads are removed
+        and no more are requested.</li>
       <li><strong>Android:</strong> no full-screen ads between levels. The player may choose to watch a reward video. These
         requests are marked as child-directed and as under the age of consent, so that Google does not personalise the ads, and
         only ads rated G are requested.</li>
@@ -108,7 +128,7 @@
       <li><strong>What is not sent:</strong> your name, contact details, year of birth or precise location. The advertising ID is not sent
         either, except on iPhone and iPad if you allowed tracking.
         The data is not used for advertising.</li>
-      <li>Nothing is sent before the age question is answered. Events from before that wait on your device and are sent only
+      <li>Nothing is sent before the age question is answered and, where a law requires it, the store has been asked. Events from before that wait on your device and are sent only
         if statistics are allowed; otherwise they are discarded.</li>
       <li>In the EEA, the UK and Switzerland statistics stay off until you turn them on in Settings. Elsewhere they are on
         until you turn them off there.</li>
@@ -124,7 +144,8 @@
     <p>Players aged 13 and over can use Game Center (iPhone and iPad) or, in versions that include it, Google Play Games
       (Android). If you are signed in, the game reports levels finished, levels finished without a hint, your longest streak and
       your achievements. Other players may see your scores with your profile there, depending on your privacy settings in that
-      service. This data goes to Apple or Google under your account with them and under their privacy policies.</p>
+      service. This data goes to Apple or Google under your account with them and under their privacy policies.
+      If the store tells the game later that you are under 13, the game stops using these services.</p>
 
     <h2>Copy of your progress in your own cloud</h2>
     <p>So that you can go on after a new installation or on another device, versions that include this feature keep a copy of your
@@ -176,11 +197,30 @@
       göre yönetir.</p>
 
     <h2>Doğum yılı</h2>
-    <p>Oyun ilk açılışta doğum yılını sorar. Bu yıl cihazında kalır. Hangi reklamların gösterilebileceğini, sıralama
+    <p>Oyun ilk açılışta doğum yılını sorar. Bu yıl cihazında kalır. Aşağıda anlatılan yaş aralığıyla birlikte hangi reklamların gösterilebileceğini, sıralama
       tablolarının ve istatistiklerin kullanılıp kullanılamayacağını ve satın almada bir yetişkin gerekip gerekmediğini
       belirler. Yalnızca yılı sorduğumuz için, 13 yaşına girdiğin yılın sonuna kadar 13 yaş altı sayılırsın. Soru cevaplanana
       kadar reklam, sıralama tablosu ve istatistik yoktur. Android'de Google AdMob'a isteğin çocuğa yönelik sayılması gerektiği
       bildirilir; yılın kendisi hiçbir zaman gönderilmez.</p>
+
+    <h2>Uygulama mağazandan gelen yaş aralığı</h2>
+    <p>1.2.4 sürümünden itibaren oyun, Google Play'in (Play Age Signals) veya Apple'ın (Declared Age Range) senin için
+      tuttuğu yaş aralığını kullanabilir. Kaliforniya, Teksas ve Brezilya gibi bazı yerlerdeki yasalar uygulamaların
+      bunu istemesini zorunlu kılar. Oyun her açılışta önce mağazaya ya da işletim sistemine senin için böyle bir
+      yasanın geçerli olup olmadığını sorar. Yalnızca geçerliyse yaş aralığını ister; yaşadığın yere göre mağaza bunu
+      paylaşmayı önce sana ya da bir ebeveynine sorabilir. Diğer her yerde oyun yaş aralığını istemez.</p>
+    <p>Oyun doğum tarihini değil, yalnızca aralığı okur (ör. 13 yaş altı ya da 13-15) ve tek bir şey için kullanır:
+      aralık 13 yaşın altında başlıyorsa, oyunda hangi yıl yazılmış olursa olsun “13 yaş altı” bölümündeki kurallar
+      geçerli olur. Cevap oyun sırasında gelirse kurallar o andan itibaren uygulanır. Daha büyük bir yaş aralığı, daha
+      küçük bir yıl yazan oyuncu için bu kuralları kaldırmaz ve senden yazdığın yılı değiştirmeni istemeyiz.</p>
+    <p>Yaş aralığı bize ulaşmaz. Analitiğe ya da hata raporlarına gönderilmez, oyun kaydında ve onun buluttaki
+      kopyasında yer almaz; reklam, pazarlama veya profil çıkarma için kullanılmaz. Çocuk kuralları geçerli olduğunda
+      Android'deki reklam istekleri, 13 yaş altı bir yıl yazan oyuncudaki gibi çocuğa yönelik diye işaretlenir; iOS'ta
+      ise reklam istenmez ve analitik gönderilmez.</p>
+    <p>Yaş aralığının kendisi saklanmaz. Mağaza 13 yaşından küçük olduğunu söylerse oyun cihazında yalnızca bunu
+      belirten boş bir dosya tutar; böylece mağazaya ulaşılamadığında da çocuk kuralları açık kalır. Bu dosya cihaz
+      yedeklerine girmez. Mağaza daha sonra 13 yaş ve üzerini bildirdiğinde, oyunun verilerini temizlediğinde ya da
+      oyunu kaldırdığında silinir.</p>
 
     <h2>Reklamlar</h2>
     <p>Reklamlar Google AdMob tarafından sunulur (<a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik
@@ -201,10 +241,11 @@
     </ul>
 
     <h2>13 yaş altı çocuklar</h2>
-    <p>Snipkin genel kitle için yapılmıştır, çocuklara yönelik değildir. Daha küçük oyuncular yine de açabileceği için, cevabına
-      göre 13 yaş altı sayılan herkes için şunlar geçerlidir:</p>
+    <p>Snipkin genel kitle için yapılmıştır, çocuklara yönelik değildir. Daha küçük oyuncular yine de açabileceği için, cevabına göre 13 yaş altı sayılan
+      ya da mağazası böyle bildiren herkes için şunlar geçerlidir:</p>
     <ul>
-      <li><strong>iPhone ve iPad:</strong> hiçbir reklam gösterilmez.</li>
+      <li><strong>iPhone ve iPad:</strong> hiçbir reklam gösterilmez. Mağazanın cevabı sonradan gelirse yüklenmiş reklamlar
+        kaldırılır ve yenisi istenmez.</li>
       <li><strong>Android:</strong> bölüm aralarında tam ekran reklam yoktur. Oyuncu ödüllü video izlemeyi seçebilir. Bu istekler
         çocuğa yönelik ve onay yaşının altında olarak işaretlenir; böylece Google reklamları kişiselleştirmez ve yalnızca G
         dereceli reklam istenir.</li>
@@ -227,7 +268,7 @@
       <li><strong>Gönderilmeyenler:</strong> adın, iletişim bilgilerin, doğum yılın ve kesin konumun. Reklam kimliğin de gönderilmez;
         yalnızca iPhone ve iPad'de takibe izin verdiysen gönderilebilir. Veriler
         reklam için kullanılmaz.</li>
-      <li>Yaş sorusu cevaplanmadan hiçbir şey gönderilmez. Ondan önceki olaylar cihazında bekler ve yalnızca istatistiklere izin
+      <li>Yaş sorusu cevaplanmadan ve yasanın gerektirdiği yerde mağazaya sorulmadan hiçbir şey gönderilmez. Ondan önceki olaylar cihazında bekler ve yalnızca istatistiklere izin
         varsa gönderilir, yoksa atılır.</li>
       <li>AEA, Birleşik Krallık ve İsviçre'de istatistikler sen Ayarlar'dan açana kadar kapalıdır. Diğer yerlerde oradan
         kapatana kadar açıktır.</li>
@@ -243,7 +284,8 @@
     <p>13 yaş ve üzeri oyuncular Game Center'ı (iPhone ve iPad) veya bunu içeren sürümlerde Google Play Games'i (Android)
       kullanabilir. Giriş yaptıysan oyun; biten bölümleri, ipucusuz biten bölümleri, en uzun serini ve başarılarını bildirir. O
       hizmetteki gizlilik ayarlarına bağlı olarak diğer oyuncular puanlarını oradaki profilinle birlikte görebilir. Bu veriler
-      Apple'a veya Google'a, onlardaki hesabın altında ve onların gizlilik politikalarına göre gider.</p>
+      Apple'a veya Google'a, onlardaki hesabın altında ve onların gizlilik politikalarına göre gider. Mağaza sonradan 13
+      yaş altı olduğunu bildirirse oyun bu hizmetleri kullanmayı bırakır.</p>
 
     <h2>İlerlemenin kendi bulutundaki kopyası</h2>
     <p>Yeni bir kurulumdan sonra veya başka bir cihazda kaldığın yerden devam edebilmen için, bu özelliği içeren sürümler
