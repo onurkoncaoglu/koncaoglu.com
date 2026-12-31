@@ -11,3 +11,4 @@ Sitemap: https://koncaoglu.com/poolrooms-hop/sitemap.xml
 Sitemap: https://koncaoglu.com/zaproom/sitemap.xml
 Sitemap: https://koncaoglu.com/snipkin/sitemap.xml
 Sitemap: https://koncaoglu.com/ragdazzle/sitemap.xml
+Sitemap: https://koncaoglu.com/cakeplanet/sitemap.xml
