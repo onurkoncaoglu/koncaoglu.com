@@ -22,13 +22,13 @@
 <body>
 <main>
   <h1>Oddity</h1>
-  <div class="muted">Privacy Policy — effective 25 December 2026</div>
+  <div class="muted">Privacy Policy — effective 1 January 2027 · <a href="#tr">Türkçe</a></div>
 
   <section>
     <h2>Summary</h2>
     <p>Oddity has no accounts of its own: we never ask for your name, e-mail address or location. When you finish the
       Daily flight, the app sends us your answers together with a random install ID, so that everyone can see how rare
-      each answer was. Signing in to Game Center (iOS) or Google Play Games (Android) for leaderboards, achievements and
+      each answer was (not for players whose app store says they are under 13, see “Children under 13”). Signing in to Game Center (iOS) or Google Play Games (Android) for leaderboards, achievements and
       cloud save is optional. The game shows ads from <strong>Google AdMob</strong> and uses
       <strong>Firebase</strong> (by Google) for anonymous game statistics and crash reports. We do not sell personal data.</p>
 
@@ -39,6 +39,24 @@
       your device. If your device's system backup is on (iCloud backup, or Android backup to your Google account), it
       may be included in that backup, which Apple or Google handle under their own privacy policies. Deleting the app
       deletes this data.</p>
+
+    <h2>Age range from your app store</h2>
+    <p>From version 1.0.9, the game can use the age range that Google Play (Play Age Signals) or Apple (Declared Age
+      Range) holds for you. Some laws, for example in California, Texas and Brazil, require apps to ask for it. Each time
+      the game starts, it first checks with the store or the operating system whether such a law applies to you. Only if it
+      does, the game asks for your age range; depending on where you live, the store may first ask you or a parent whether
+      to share it. Everywhere else the game does not ask for your age range.</p>
+    <p>The game reads only the range (for example under 13, or 13 to 15), not your date of birth, and uses it for one
+      thing: if the range starts below 13, the rules under “Children under 13” apply. If the answer arrives while you are
+      playing, they apply from that moment. Until the store has answered or a short waiting time is over, the game holds back
+      its game events and flights and requests no ads.</p>
+    <p>We do not receive the age range. It is not sent to analytics or crash reports, it is not part of your saved game or
+      its cloud copy, and it is not used for advertising, marketing or profiling. When the children's rules apply, ad
+      requests on Android are marked as coming from a child, and on iOS no ads are requested.</p>
+    <p>The age range itself is not stored. If the store says you are under 13, the game keeps an empty file on your device
+      that marks only this, so that the children's rules stay on when the store cannot be reached. The file is left out of
+      device backups. It is deleted when the store later reports an age of 13 or over, when you clear the game's data or
+      when you delete the game.</p>
 
     <h2>The Daily chart (our server)</h2>
     <p>When you finish a Daily flight, the app sends our server:</p>
@@ -99,14 +117,150 @@
     <p>The daily reminder is an optional local notification scheduled on your device; no notification server is involved.
       When you share a result, your device's share sheet sends only the text you see in it, and we do not receive it.</p>
 
-    <h2>Children</h2>
-    <p>Oddity is intended for players aged 13 and over and does not knowingly collect personal information from children.</p>
+    <h2>Children under 13</h2>
+    <p>Oddity is intended for players aged 13 and over and does not knowingly collect personal information from children. It
+      does not ask for your age. If your app store tells the game that you are under 13 (see “Age range from your app
+      store”), you can still play, and these rules apply:</p>
+    <ul>
+      <li><strong>Statistics and crash reports:</strong> none are sent. Reports not sent yet are deleted and the analytics
+        identifier on the device is reset.</li>
+      <li><strong>The Daily chart:</strong> your answers are not sent to our server. The game only downloads the chart's
+        totals. The random install ID is deleted from the device, so flights sent earlier can no longer be connected to it.</li>
+      <li><strong>Ads:</strong> on iOS there are none. On Android there are no full-screen ads between flights; only the
+        optional reward videos stay, requested from Google AdMob with its setting for children (no personalised ads) and
+        limited to content rated G.</li>
+      <li><strong>Game Center and Google Play Games:</strong> not used. If you were signed in before, the game stops
+        sending anything there; the copy already stored stays in your own Apple or Google account.</li>
+      <li><strong>Purchases and sharing:</strong> a grown-up has to answer a question first.</li>
+      <li>The game never asks for a store rating.</li>
+    </ul>
+    <p>Parents and guardians who have questions, or who believe their child's information was collected, can write to us at
+      the address below.</p>
 
     <h2>Changes</h2>
     <p>If this policy changes, the new version will be published here before the app version it applies to.</p>
 
     <h2>Contact</h2>
     <p>Questions about this policy: <a href="mailto:odditytrivia@outlook.com">odditytrivia@outlook.com</a></p>
+  </section>
+  <section id="tr" lang="tr">
+    <h2>Gizlilik Politikası (Türkçe)</h2>
+    <p class="muted">1 Ocak 2027 tarihinden itibaren geçerlidir.</p>
+
+    <h2>Özet</h2>
+    <p>Oddity'nin kendi hesabı yoktur: adını, e-posta adresini ya da konumunu hiçbir zaman sormayız. Günlük uçuşu
+      bitirdiğinde uygulama, her cevabın ne kadar nadir olduğunu herkes görebilsin diye cevaplarını rastgele bir kurulum
+      kimliğiyle birlikte bize gönderir (mağazası 13 yaşından küçük olduğunu söyleyen oyuncular için göndermez, bkz. “13 yaş
+      altı çocuklar”). Sıralamalar, başarımlar ve bulut kaydı için Game Center'a (iOS) ya da Google Play Games'e (Android)
+      giriş yapmak isteğe bağlıdır. Oyun <strong>Google AdMob</strong> reklamları gösterir, anonim oyun istatistikleri ve
+      çökme raporları için Google'ın <strong>Firebase</strong> hizmetini kullanır. Kişisel verileri satmayız.</p>
+
+    <h2>Cihazında saklanan bilgiler</h2>
+    <p>İlerlemen cihazında saklanır: yaptığın uçuşlar ve sonuçları, serin, Stardust, yakıt, güçlendiriciler, görevler,
+      başarımlar, görünümler, hesabına işlenmiş satın almalar, ayarların (ör. hatırlatma saati) ve uygulamanın oluşturduğu
+      rastgele bir kurulum kimliği. Game Center'a ya da Google Play Games'e giriş yapmadıkça bunlar cihazında kalır.
+      Cihazının sistem yedeklemesi açıksa (iCloud ya da Google hesabına Android yedeği) bu yedeğe girebilir; onu Apple ya da
+      Google kendi gizlilik politikasına göre yönetir. Uygulamayı sildiğinde bu bilgiler de silinir.</p>
+
+    <h2>Uygulama mağazandan gelen yaş aralığı</h2>
+    <p>1.0.9 sürümünden itibaren oyun, Google Play'in (Play Age Signals) veya Apple'ın (Declared Age Range) senin için
+      tuttuğu yaş aralığını kullanabilir. Kaliforniya, Teksas ve Brezilya gibi bazı yerlerdeki yasalar uygulamaların bunu
+      istemesini zorunlu kılar. Oyun her açılışta önce mağazaya ya da işletim sistemine senin için böyle bir yasanın geçerli
+      olup olmadığını sorar. Yalnızca geçerliyse yaş aralığını ister; yaşadığın yere göre mağaza bunu paylaşmayı önce sana
+      ya da bir ebeveynine sorabilir. Diğer her yerde oyun yaş aralığını istemez.</p>
+    <p>Oyun doğum tarihini değil, yalnızca aralığı okur (ör. 13 yaş altı ya da 13-15) ve tek bir şey için kullanır: aralık 13
+      yaşın altında başlıyorsa “13 yaş altı çocuklar” bölümündeki kurallar geçerli olur. Cevap oyun sırasında gelirse
+      kurallar o andan itibaren uygulanır. Mağaza cevap verene ya da kısa bir bekleme süresi dolana kadar oyun, oyun
+      olaylarını ve uçuşları bekletir, reklam istemez.</p>
+    <p>Yaş aralığı bize ulaşmaz. Analitiğe ya da çökme raporlarına gönderilmez, oyun kaydında ve onun buluttaki kopyasında yer
+      almaz; reklam, pazarlama veya profil çıkarma için kullanılmaz. Çocuk kuralları geçerli olduğunda Android'deki reklam
+      istekleri bir çocuktan geliyor diye işaretlenir, iOS'ta ise reklam istenmez.</p>
+    <p>Yaş aralığının kendisi saklanmaz. Mağaza 13 yaşından küçük olduğunu söylerse oyun cihazında yalnızca bunu belirten boş
+      bir dosya tutar; böylece mağazaya ulaşılamadığında da çocuk kuralları açık kalır. Bu dosya cihaz yedeklerine girmez.
+      Mağaza daha sonra 13 yaş ve üzerini bildirdiğinde, oyunun verilerini temizlediğinde ya da oyunu sildiğinde silinir.</p>
+
+    <h2>Günün grafiği (sunucumuz)</h2>
+    <p>Günlük uçuşu bitirdiğinde uygulama sunucumuza şunları gönderir:</p>
+    <ul>
+      <li>günün numarası,</li>
+      <li>rastgele kurulum kimliği (reklam kimliğin ya da başka bir cihaz tanımlayıcısı değildir; adına, hesabına veya e-posta
+        adresine bağlı değildir),</li>
+      <li>7 sorunun her biri için listemizdeki hangi cevabı verdiğin ya da cevap vermediğin. Yazdığın metin hiçbir zaman
+        gönderilmez, yalnızca eşleştiği liste maddesi gönderilir.</li>
+    </ul>
+    <p>Sunucu puanını yeniden hesaplar ve günün grafiğini çıkarmak için bu cevaplarla birlikte saklar: kaç pilotun kaç puan
+      aldığı ve her cevabı kaç kişinin verdiği. Uygulama yalnızca toplamları içeren bu grafiği indirir. Sunucu
+      <strong>Cloudflare</strong> üzerinde çalışır (<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare gizlilik
+      politikası</a>). IP adresin aşırı istekleri durdurmak için bir an kullanılır, veritabanımızda saklanmaz. Uygulamayı
+      sildikten sonra saklanan cevapları kimse sana bağlayamaz.</p>
+    <p>Sahte puanları grafikten uzak tutmak için uygulama, uçuşun gerçek bir cihazdaki gerçek uygulamadan geldiğini
+      <strong>Apple App Attest</strong> (iOS) ya da <strong>Google Play Integrity</strong> (Android) ile doğrulatıp bu onayı
+      sunucumuza gönderebilir. Yalnızca kontrolün geçip geçmediğini saklarız.</p>
+
+    <h2>Game Center ve Google Play Games (isteğe bağlı)</h2>
+    <p><strong>Game Center</strong>'a (iOS) ya da <strong>Google Play Games</strong>'e (Android) giriş yaparsan oyun bu hizmete
+      ulaştığın başarımları, sıralama puanlarını (günlük puan, haftalık puan, en uzun seri, en iyi Endless uçuşu) ve başka bir
+      cihazda devam edebilmen için ilerlemenin bir kopyasını gönderir. Kayıt Apple hesabında ve iCloud'da ya da Google
+      hesabında (Google Drive uygulama verileri) tutulur; Apple ya da Google bunu kendi gizlilik politikasına göre yönetir
+      (<a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://policies.google.com/privacy?hl=tr">Google</a>).
+      Oradaki ayarlarına göre oyuncu adın ve resmin sıralamalarda başkalarına görünebilir. Adını ya da e-posta adresini almayız.
+      Game Center ayarlarından ya da Google Play Games uygulamasından çıkış yapabilir, profilini gizleyebilir veya verilerini
+      silebilirsin.</p>
+
+    <h2>Oyun istatistikleri ve çökme raporları</h2>
+    <p>Oddity, oyunun nasıl oynandığını anlamak ve çökmeleri düzeltmek için <strong>Google Analytics for Firebase</strong> ve
+      <strong>Firebase Crashlytics</strong> kullanır. Bunlara oyun olayları (ör. başlayan ya da biten bir uçuş, türü ve puanı,
+      kazanılan ya da harcanan Stardust, kullanılan güçlendirici, izlenen ödüllü video, açılan ya da kapatılan hatırlatma),
+      açılan ekranlar, çökme raporları ve teknik bilgiler (cihaz modeli, işletim sistemi ve uygulama sürümü, uygulama ve
+      kurulum kimlikleri) gider. Cevapların, yazdıkların, adın ve e-posta adresin hiçbir zaman gönderilmez. Bkz.
+      <a href="https://firebase.google.com/support/privacy?hl=tr">Firebase gizlilik ve güvenlik</a>. AEA, Birleşik Krallık ve
+      İsviçre'de Google Analytics uygulamada verdiğin onaya uyar.</p>
+
+    <h2>Reklamlar ve onay</h2>
+    <p>Reklamları Google AdMob sunar (<a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>,
+      <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google'ın iş ortağı uygulamalardaki verileri nasıl
+      kullandığı</a>). Google, reklamları göstermek ve ölçmek için cihaz tanımlayıcılarını (ör. reklam kimliği), IP adresini ve
+      reklam etkileşimlerini toplayabilir. Ödüllü videolar her zaman isteğe bağlıdır. Günlük uçuşta hiçbir zaman reklam yoktur.</p>
+    <p>AEA, Birleşik Krallık ve İsviçre'de kişiselleştirilmiş reklamlardan önce onayın istenir; tercihini Settings › Ad privacy
+      choices bölümünden değiştirebilirsin. iOS'ta uygulama, reklam kimliğinin (IDFA) seni başka şirketlerin uygulama ve web
+      sitelerinde izlemek için kullanılmasından önce izin ister (Uygulama Takip Şeffaflığı). İzin vermezsen reklamlar yine
+      gösterilir ama kimlik bu amaçla kullanılmaz; bunu iOS ayarlarında Gizlilik ve Güvenlik › Takip bölümünden
+      değiştirebilirsin. Reklam kimliğini cihaz ayarlarından sıfırlayabilir ya da silebilirsin. Reklamlar, ebeveyn gözetiminde
+      genel izleyiciye uygun (PG) içerikle sınırlıdır.</p>
+    <p>“Remove ads” satın alırsan tam ekran reklam gösterilmez. Ödüllü videolar yalnızca izlemeyi seçersen kalır.</p>
+
+    <h2>Satın almalar</h2>
+    <p>Satın almaları App Store ya da Google Play işler. Uygulama yalnızca satın almanın onayını ve kimliğini alır (bir paketin
+      bir kez işlenmesi için); ödeme bilgilerini hiçbir zaman görmeyiz.</p>
+
+    <h2>Hatırlatmalar ve paylaşım</h2>
+    <p>Günlük hatırlatma, cihazında kurulan isteğe bağlı yerel bir bildirimdir; bildirim sunucusu yoktur. Bir sonucu
+      paylaştığında cihazının paylaşım penceresi yalnızca orada gördüğün içeriği gönderir, bize ulaşmaz.</p>
+
+    <h2>13 yaş altı çocuklar</h2>
+    <p>Oddity 13 yaş ve üzeri oyuncular içindir ve çocuklardan bilerek kişisel bilgi toplamaz. Yaşını sormaz. Uygulama mağazan
+      oyuna 13 yaşından küçük olduğunu söylerse (bkz. “Uygulama mağazandan gelen yaş aralığı”) yine oynayabilirsin ve şu
+      kurallar geçerli olur:</p>
+    <ul>
+      <li><strong>İstatistik ve çökme raporları:</strong> gönderilmez. Henüz gönderilmemiş raporlar silinir, cihazdaki analitik
+        kimliği sıfırlanır.</li>
+      <li><strong>Günün grafiği:</strong> cevapların sunucumuza gönderilmez. Oyun yalnızca grafiğin toplamlarını indirir.
+        Rastgele kurulum kimliği cihazdan silinir; böylece daha önce gönderilen uçuşlar artık ona bağlanamaz.</li>
+      <li><strong>Reklamlar:</strong> iOS'ta hiç yoktur. Android'de uçuşlar arasında tam ekran reklam yoktur; yalnızca isteğe
+        bağlı ödüllü videolar kalır. Bunlar Google AdMob'dan çocuk ayarıyla istenir (kişiselleştirilmiş reklam yok) ve G
+        derecesindeki içerikle sınırlıdır.</li>
+      <li><strong>Game Center ve Google Play Games:</strong> kullanılmaz. Daha önce giriş yaptıysan oyun oraya bir şey
+        göndermeyi bırakır; önceden saklanan kopya kendi Apple ya da Google hesabında kalır.</li>
+      <li><strong>Satın alma ve paylaşım:</strong> önce bir yetişkinin bir soruyu cevaplaması gerekir.</li>
+      <li>Oyun hiçbir zaman mağaza puanı istemez.</li>
+    </ul>
+    <p>Sorusu olan ya da çocuğunun bilgisinin toplandığını düşünen ebeveynler ve veliler aşağıdaki adrese yazabilir.</p>
+
+    <h2>Değişiklikler</h2>
+    <p>Bu politika değişirse yeni hali, geçerli olduğu uygulama sürümünden önce burada yayınlanır.</p>
+
+    <h2>İletişim</h2>
+    <p>Bu politikayla ilgili sorular: <a href="mailto:odditytrivia@outlook.com">odditytrivia@outlook.com</a></p>
   </section>
 </main>
 </body>
